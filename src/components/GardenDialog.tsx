@@ -9,8 +9,8 @@ export function GardenDialog({ title, close, children }: { title: string; close:
     element?.showModal()
     return () => {
       element?.close()
-      if (previous instanceof HTMLElement && previous !== document.body && previous.isConnected) previous.focus()
-      else document.getElementById('content')?.focus()
+      if (previous instanceof HTMLElement && previous !== document.body && previous.isConnected) previous.focus({ preventScroll: true })
+      else document.getElementById('content')?.focus({ preventScroll: true })
     }
   }, [])
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckIn } from './components/CheckIn'
-import { GardenIcon, PageTitle } from './components/GardenUi'
+import { GardenIcon } from './components/GardenUi'
 import { activities } from './data/activities'
 import { emotions } from './data/emotions'
 import { stories } from './data/stories'
@@ -99,13 +99,11 @@ export default function App() {
                 service.resetProgress()
                 refresh()
               }} />
-                : area === 'teacher' ? <PageTitle title="教師研究室" description="功能準備中" back={{ to: '', label: '回首頁' }} />
-                  : <HomePage progress={progress} openCheckIn={() => setShowCheckIn(true)} />}
+                : <HomePage progress={progress} openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>
     <footer className="site-footer">
       <span>小小情緒研究所</span>
-      <a href="#/teacher">教師研究室</a>
     </footer>
     {showCheckIn && <CheckIn close={closeCheckIn} />}
   </>

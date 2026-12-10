@@ -14,7 +14,6 @@ const routes = new Set<string>([
   ...emotions.map(({ id }) => `emotions/${id}`),
   ...stories.map(({ id }) => `stories/${id}`),
   ...activities.map(({ id }) => `activities/${id}`),
-  'teacher',
 ])
 
 export function getGardenRoute(hash: string) {

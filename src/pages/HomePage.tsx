@@ -1,4 +1,5 @@
 import { GardenIcon, Placeholder } from '../components/GardenUi'
+import { JournalBotanical } from '../components/JournalBotanical'
 import { areas } from '../features/navigation'
 import type { GardenProgress } from '../types/progress'
 
@@ -13,9 +14,7 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
         <button className="primary check-in-button" onClick={openCheckIn}><GardenIcon name="heart" /> 心情簽到</button>
       </div>
       <div className="hero-graphic" aria-hidden="true">
-        <div className="hero-sun"><GardenIcon name="sun" /></div>
-        <div className="hero-leaf"><GardenIcon name="sprout" /></div>
-        <div className="hero-flower"><GardenIcon name="flower" /></div>
+        <JournalBotanical />
       </div>
     </section>
     <section className="home-areas" aria-labelledby="areas-title">
@@ -24,7 +23,6 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
         {areas.map((area, index) => <a className={`area-tile tone-${tones[index]}`} key={area.id} href={`#/${area.id}`}>
           <Placeholder tone={tones[index]} icon={area.icon} />
           <span className="area-copy"><strong>{area.title}</strong><span>{area.description}</span></span>
-          <span className="tile-arrow" aria-hidden="true">→</span>
         </a>)}
       </div>
     </section>
