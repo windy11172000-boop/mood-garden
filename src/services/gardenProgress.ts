@@ -108,6 +108,9 @@ export function createGardenProgressService(storage: ProgressStorage | null = br
 
   return {
     readProgress,
+    isPersistent(): boolean {
+      return persistentStorage !== null
+    },
     completeTask(taskId: TaskId): PlantId | null {
       const task = learningTasks.find(({ id }) => id === taskId)
       const progress = readProgress()
