@@ -11,9 +11,11 @@ import { EmotionDetail, EmotionLibrary, StoryDetail, StoryLibrary } from './page
 import { SecretGarden } from './pages/SecretGarden'
 import { PlantCatalog } from './pages/PlantCatalog'
 import { ProgressPage } from './pages/ProgressPage'
+import { MoodJournal } from './pages/MoodJournal'
 import { createGardenProgressService } from './services/gardenProgress'
 import { toGardenProgress } from './services/progressMigration'
 import type { CompleteTask } from './types/gardenUi'
+import type { EmotionId } from './types/materials'
 
 export default function App() {
   const [service] = useState(createGardenProgressService)
@@ -21,6 +23,7 @@ export default function App() {
   const [storageStatus, setStorageStatus] = useState(service.getStorageStatus)
   const [route, setRoute] = useState(() => getGardenRoute(window.location.hash))
   const [showCheckIn, setShowCheckIn] = useState(() => !service.hasHandledCheckIn())
+  const [journalPrefill, setJournalPrefill] = useState<readonly EmotionId[]>([])
   const main = useRef<HTMLElement>(null)
   const previousRoute = useRef(route)
 
@@ -30,7 +33,11 @@ export default function App() {
   }, [service])
 
   useEffect(() => {
-    function changeRoute() { setRoute(getGardenRoute(window.location.hash)) }
+    function changeRoute() {
+      const next = getGardenRoute(window.location.hash)
+      if (next !== 'journal') setJournalPrefill([])
+      setRoute(next)
+    }
     const unsubscribe = service.subscribe(refresh)
     window.addEventListener('hashchange', changeRoute)
     return () => {
@@ -104,12 +111,17 @@ export default function App() {
                   water={update(service.water)} reset={update(service.resetProgress)} />
                   : area === 'progress' ? <ProgressPage state={state} claimDaily={update(service.claimDaily)}
                     claimBadge={update(service.claimBadge)} />
-                    : <HomePage progress={toGardenProgress(state)} openCheckIn={() => setShowCheckIn(true)} />}
+                    : area === 'journal' ? <MoodJournal key={journalPrefill.join(',')} prefill={journalPrefill} />
+                      : <HomePage progress={toGardenProgress(state)} openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>
     <footer className="site-footer">
       <span>小小情緒研究所</span>
     </footer>
-    {showCheckIn && <CheckIn close={closeCheckIn} />}
+    {showCheckIn && <CheckIn close={closeCheckIn} openJournal={(moods) => {
+      closeCheckIn()
+      setJournalPrefill(moods)
+      window.location.hash = '#/journal'
+    }} />}
   </>
 }

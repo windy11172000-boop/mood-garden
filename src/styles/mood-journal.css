@@ -1,0 +1,75 @@
+.mood-journal { max-width:64rem; margin-inline:auto; --journal-green:#405a46; --tape:#eed8a8; --journal-rule:#daceb4; }
+.journal-cover { position:relative; display:flex; min-height:8.6rem; justify-content:space-between; align-items:center; gap:.4rem; padding:.45rem 1.2rem; border-bottom:1px dashed var(--journal-rule); background:#f5ecda; border-radius:.45rem 2rem .4rem .4rem; }
+.journal-cover::after { content:""; position:absolute; inset:.25rem 1.7rem auto auto; width:2rem; height:.6rem; background:#d4bd8a66; transform:rotate(12deg); pointer-events:none; }
+.mood-journal button { min-inline-size:44px; }
+.journal-cover .page-title { margin:0; }
+.journal-cover .journal-botanical { width:min(23vw,11rem); flex-shrink:0; }
+.journal-privacy { display:flex; align-items:center; gap:.45rem; margin:.6rem 0 .85rem; color:#465648; font-size:.86rem; }
+.journal-tabs { display:flex; flex-wrap:wrap; gap:.28rem; margin-bottom:.3rem; }
+.journal-tabs button { border-color:#cfc0a0; border-radius:.55rem .75rem .2rem .2rem; background:#f0e3c7; }
+.journal-tabs button[aria-pressed=true] { background:#e0e8d5; border-color:#829479; }
+.journal-paper { min-width:0; background:#fffaf0; border:1px solid var(--journal-rule); border-radius:.2rem .95rem .95rem .2rem; padding:clamp(.65rem,2.7vw,1.4rem); box-shadow:.18rem .2rem 0 #e8dec6; }
+.journal-compose { max-width:58rem; }
+.journal-section-heading { display:flex; justify-content:space-between; align-items:center; gap:.4rem; flex-wrap:wrap; }
+.journal-section-heading h2 { margin:.2rem 0 .25rem; }
+.journal-section-heading p { margin-bottom:.35rem; color:#58654e; font-size:.85rem; }
+.mood-stickers { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; margin:.45rem 0 .8rem; }
+.mood-stickers button { display:grid; justify-items:center; gap:.12rem; min-width:0; padding:.28rem .1rem; background:#fff8e9; border-color:#d7c6aa; font-size:.86rem; }
+.mood-face { width:2.6rem; height:2.6rem; display:block; }
+.mood-stickers button[aria-pressed=true] { background:#e9efda; border-color:#788e6d; box-shadow:inset 0 0 0 1px #788e6d; }
+.mood-stickers button[aria-pressed=true] .mood-face,.journal-message:not(:empty) { animation:journal-press .24s ease-out; }
+.journal-field { min-width:0; border:0; border-top:1px dashed var(--journal-rule); padding:.45rem 0; margin:.4rem 0; }
+.journal-field legend,.journal-text { font-weight:700; color:var(--journal-green); }
+.journal-intensity,.journal-chips { display:flex; flex-wrap:wrap; gap:.28rem; }
+.journal-intensity button,.journal-chips button { font-size:.85rem; }
+.journal-intensity button { display:inline-flex; gap:.18rem; align-items:center; }
+.journal-intensity svg { width:1.28rem; fill:#d8d7a4; stroke:#627c59; }
+.journal-prompts,.journal-spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.journal-spread { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+.journal-text { display:block; margin:.35rem 0 .7rem; }
+.journal-text textarea { display:block; margin:.25rem 0 0; width:100%; resize:vertical; border:1px solid #bbaa8d; border-radius:.35rem; padding:.4rem; font:inherit; color:#403d33; background:repeating-linear-gradient(#fdf6e7 0 30px,#e7dac0 30px 31px); }
+.journal-message:not(:empty) { background:#e9efd9; padding:.45rem .65rem; margin:.3rem 0; border-radius:.35rem; }
+.journal-error { color:#613c24; background:#f5e5ce; }
+.journal-calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(44px,1fr)); gap:.15rem; margin-top:.45rem; overflow-x:auto; animation:journal-page .25s ease-out; }
+.journal-calendar-grid button { display:flex; position:relative; flex-direction:column; align-items:center; min-width:0; min-height:3.25rem; padding:.12rem; border-radius:.28rem; border-color:#d5c6a8; font-size:.85rem; background:#fbf3e2; }
+.journal-calendar-grid button[aria-pressed=true] { border-color:#687e59; background:#e9efd9; }
+.journal-calendar-grid button[aria-current=date] > span { font-weight:bold; text-decoration:underline; }
+.journal-calendar-grid .mood-face { width:1.45rem; height:1.45rem; }
+.journal-calendar-grid small { position:absolute; bottom:0; right:.15rem; color:#344c3f; font-weight:bold; font-size:.58rem; }
+.journal-weekday { text-align:center; color:#52604a; font-size:.84rem; }
+.journal-day > p { margin-top:.7rem; }
+.journal-entry { border-top:1px dashed var(--journal-rule); margin-top:.6rem; padding-top:.55rem; overflow-wrap:anywhere; }
+.journal-entry-moods { display:flex; gap:.4rem; flex-wrap:wrap; }
+.journal-entry-moods span { display:inline-flex; align-items:center; gap:.2rem; }
+.journal-entry-moods .mood-face,.journal-feelings .mood-face { width:1.65rem; height:1.65rem; }
+.journal-entry blockquote { margin:.4rem 0; border-left:4px solid #99aa83; padding-left:.55rem; }
+.journal-note { white-space:pre-wrap; }
+.journal-review-title { display:flex; align-items:center; justify-content:space-between; background:#edf0dd; border-radius:.4rem 1.4rem .4rem .4rem; padding:.45rem .7rem; margin:.5rem 0 .85rem; }
+.journal-review-title p { margin:0; }
+.journal-review-title .journal-botanical { width:min(24vw,8.5rem); }
+.journal-feelings { list-style:none; padding:0; }
+.journal-feelings li { display:grid; grid-template-columns:auto auto minmax(1rem,1fr) auto; align-items:center; gap:.35rem; }
+.journal-bar { display:block; height:.7rem; border-radius:.4rem; background:#ece3cc; }
+.journal-bar > span { display:block; height:100%; border-radius:inherit; }
+.journal-encouragement { margin:.85rem 0 0; padding:.5rem; background:#f7e9c8; border-left:4px solid var(--tape); }
+.journal-delete { margin:1rem 0; }
+.drawing-tools { display:flex; align-items:center; gap:.24rem; flex-wrap:wrap; margin-bottom:.55rem; }
+.drawing-tools .paint-swatch { min-width:44px; padding:.15rem; display:grid; place-items:center; }
+.paint-swatch span { width:1.15rem; height:1.15rem; border-radius:50%; border:1px solid #6f675c; }
+.drawing-canvas { display:block; width:100%; height:auto; aspect-ratio:2/1; touch-action:none; background:#fbf0d8; border:1px dashed #c3ae84; border-radius:.35rem; margin-bottom:.45rem; }
+.drawing-preview { max-width:25rem; }
+@keyframes journal-page { from { opacity:.62; transform:translateX(4px); } to { opacity:1; transform:translateX(0); } }
+@keyframes journal-press { from { transform:scale(.94); } to { transform:scale(1); } }
+@media (max-width:650px) {
+  .journal-prompts,.journal-spread { grid-template-columns:minmax(0,1fr); }
+  .mood-stickers { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .journal-cover { padding-inline:.55rem; }
+  .journal-cover .journal-botanical { width:22vw; }
+  .journal-calendar-grid button { min-height:44px; }
+}
+@media (max-width:380px) {
+  .journal-calendar-grid { margin-inline:-.59rem; gap:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .journal-calendar-grid,.journal-message:not(:empty),.mood-stickers button[aria-pressed=true] .mood-face { animation:none; }
+}

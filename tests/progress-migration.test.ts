@@ -154,14 +154,12 @@ test('日記與進度各自更新、重置及刪除，資料不跨鍵', () => {
   const storage = fixture()
   const progress = createGardenProgressService(storage)
   const journal = createJournalStorage(storage)
-  assert.equal(journal.write({ schemaVersion: 1, entries: {
-    '2026-12-14': { emotions: ['sad'], intensity: 2, note: '日記內容' },
-  } }), true)
+  assert.equal(journal.add({ date: '2026-12-14', emotions: ['sad'], intensity: 2, note: '日記內容' }, 'private-entry'), 'ok')
   progress.completeTask('emotion.happy')
   assert.doesNotMatch(storage.getItem(V3_PROGRESS_KEY)!, /日記內容|sad/)
   progress.resetProgress()
-  assert.equal(journal.read()?.entries['2026-12-14'].note, '日記內容')
+  assert.equal(journal.read()?.[0].note, '日記內容')
   progress.completeTask('emotion.happy')
-  assert.equal(journal.write({ schemaVersion: 1, entries: {} }), true)
+  assert.equal(journal.clear(), 'ok')
   assert.deepEqual(progress.getUnplantedSeeds(), ['sunflower'])
 })

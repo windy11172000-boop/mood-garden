@@ -12,7 +12,10 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
       <div className="hero-copy">
         <h1 id="welcome-title"><span lang="en">Mood Garden</span><span>小小情緒研究所</span></h1>
         <p>每一種心情，都值得被好好照顧。</p>
-        <button className="primary check-in-button" onClick={openCheckIn}><GardenIcon name="heart" /> 心情簽到</button>
+        <div className="actions">
+          <button className="primary check-in-button" onClick={openCheckIn}><GardenIcon name="heart" /> 心情簽到</button>
+          <a className="button" href="#/journal">我的心情手帳</a>
+        </div>
       </div>
       <div className="hero-graphic" aria-hidden="true">
         <JournalBotanical />
