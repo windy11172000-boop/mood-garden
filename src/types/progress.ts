@@ -11,3 +11,22 @@ export interface GardenProgress {
   readonly plantedPlantIds: readonly PlantId[]
   readonly checkIn: CheckInState
 }
+
+export type PlantProgress =
+  | { readonly stage: 'seed' }
+  | {
+    readonly stage: 'growing' | 'bloomed'
+    readonly plantedOn: string | null
+    readonly lastWateredOn: string | null
+    readonly wateringCount: number
+  }
+
+export interface GardenProgressV3 {
+  readonly schemaVersion: 2
+  readonly completedTaskIds: readonly TaskId[]
+  readonly plants: Readonly<Partial<Record<PlantId, PlantProgress>>>
+  readonly checkIn: CheckInState
+  readonly games: Readonly<Partial<Record<'expression-match' | 'emotion-detective' | 'mood-toolbox', number>>>
+  readonly achievementIds: readonly string[]
+  readonly dailyExploration: Readonly<Partial<Record<string, readonly string[]>>>
+}

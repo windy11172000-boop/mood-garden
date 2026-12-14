@@ -9,14 +9,14 @@ import { ActivityDetail, ActivityLibrary } from './pages/ActivityPages'
 import HomePage from './pages/HomePage'
 import { EmotionDetail, EmotionLibrary, StoryDetail, StoryLibrary } from './pages/LearningPages'
 import { SecretGarden } from './pages/SecretGarden'
-import { createGardenProgressService, GARDEN_PROGRESS_KEY } from './services/gardenProgress'
+import { createGardenProgressService } from './services/gardenProgress'
 import type { CompleteTask } from './types/gardenUi'
 import type { PlantId } from './types/materials'
 
 export default function App() {
   const [service] = useState(createGardenProgressService)
   const [progress, setProgress] = useState(service.readProgress)
-  const [persistent, setPersistent] = useState(service.isPersistent)
+  const [storageStatus, setStorageStatus] = useState(service.getStorageStatus)
   const [route, setRoute] = useState(() => getGardenRoute(window.location.hash))
   const [showCheckIn, setShowCheckIn] = useState(() => !service.hasHandledCheckIn())
   const main = useRef<HTMLElement>(null)
@@ -24,21 +24,18 @@ export default function App() {
 
   const refresh = useCallback(() => {
     setProgress(service.readProgress())
-    setPersistent(service.isPersistent())
+    setStorageStatus(service.getStorageStatus())
   }, [service])
 
   useEffect(() => {
     function changeRoute() { setRoute(getGardenRoute(window.location.hash)) }
-    function sync(event: StorageEvent) {
-      if (event.key === GARDEN_PROGRESS_KEY || event.key === null) refresh()
-    }
+    const unsubscribe = service.subscribe(refresh)
     window.addEventListener('hashchange', changeRoute)
-    window.addEventListener('storage', sync)
     return () => {
       window.removeEventListener('hashchange', changeRoute)
-      window.removeEventListener('storage', sync)
+      unsubscribe()
     }
-  }, [refresh])
+  }, [refresh, service])
 
   useEffect(() => {
     if (previousRoute.current === route) return
@@ -89,7 +86,10 @@ export default function App() {
         </nav>
       </div>
     </header>
-    {!persistent && <p className="storage-notice" role="status">目前無法使用瀏覽器儲存。關閉或重新整理後，這次的進度可能消失。</p>}
+    {storageStatus !== 'persistent' && <p className="storage-notice" role="status">
+      {storageStatus === 'unreadable' ? '無法讀取已儲存的進度，原始資料已保留。這次的變更只會暫存。'
+        : '目前無法使用瀏覽器儲存。關閉或重新整理後，這次的進度可能消失。'}
+    </p>}
     <main id="content" tabIndex={-1} className={route ? 'site-main inner-page' : 'site-main'} ref={main}>
       <div key={route}>
         {area === 'emotions' ? emotion ? <EmotionDetail emotion={emotion} completeTask={completeTask} /> : <EmotionLibrary />
