@@ -1,0 +1,66 @@
+.book-library { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem 1.35rem; list-style:none; padding:0; }
+.book-library li { margin:0; padding:.55rem .55rem .65rem; border:1px solid #cbb990; border-radius:.25rem 1.05rem .95rem .25rem; background:#fff9e9; box-shadow:.22rem .2rem #e3d5b7; }
+.book-library a { display:block; color:#334b3b; text-decoration:none; }
+.book-library a:hover h2 { text-decoration:underline; }
+.book-library h2 { font-family:var(--journal-serif); padding:.35rem .4rem 0; margin:0; font-size:1.15rem; }
+.book-illustration { display:block; width:100%; height:auto; border-radius:.55rem; }
+.picture-book.story-panel { width:100%; max-width:none; }
+.book-progress { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:.3rem; margin:0 0 .65rem; }
+.book-progress li { margin:0; padding:.18rem .6rem; background:#ede2c6; border-radius:.55rem .55rem .13rem .13rem; color:#465448; font-size:.82rem; }
+.book-progress [aria-current] { background:#cad9b6; font-weight:bold; }
+.book-spread { display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,1fr); align-items:start; border:1px solid #d5c39e; border-radius:.45rem 1rem 1rem .45rem; box-shadow:.2rem .27rem 0 #e8dbc2; background:#fffaee; overflow:hidden; animation:book-turn .3s ease-out; }
+.book-scene { position:relative; align-self:stretch; display:flex; flex-direction:column; justify-content:center; padding:1rem; margin:0; background:#f0e6ce; }
+.book-quote { margin:.45rem auto 0; width:fit-content; max-width:100%; padding:.5rem .85rem; border:1px solid #cbb996; border-radius:1rem 1rem 1rem .15rem; background:#fffcf0; color:#405447; }
+.book-page { min-width:0; padding:.75rem 1rem .95rem; border-inline-start:1px dashed #d5c39e; }
+.book-page .story-reading { line-height:1.65; margin-bottom:.45rem; }
+.book-page .speech-tools { margin-bottom:.55rem; padding-block:.35rem; }
+.book-page h3 { font-size:1.12rem; margin:.5rem 0; }
+.book-page .choices button { border-color:#b7ad90; }
+.pond-cover { position:relative; overflow:hidden; min-height:10rem; display:flex; align-items:center; border-radius:.55rem 2rem .5rem .5rem; border:1px solid #c8bc98; background:#f0ead7; padding:1rem 1.25rem; }
+.pond-cover .garden-landscape { width:72%; height:100%; inset:0 0 auto auto; z-index:0; opacity:.75; }
+.pond-water { position:absolute; inset:auto 2% -.55rem auto; width:min(62%,24rem); height:auto; pointer-events:none; }
+.pond-cover .page-title { position:relative; z-index:1; margin:0; padding:.5rem .7rem; border-radius:.4rem 1rem 1rem .4rem; background:#fff9e8e8; }
+.pond-spread { display:grid; grid-template-columns:1.2fr 1fr; gap:1rem; margin-top:.85rem; align-items:start; }
+.pond-paper { min-width:0; background:#fff9ea; border:1px solid #d4c19d; border-left:4px solid #a5b691; border-radius:.3rem 1rem 1rem .3rem; padding:clamp(.75rem,3vw,1.35rem); box-shadow:.14rem .18rem #e9dec3; }
+.pond-path { list-style:none; padding:0; margin:0; }
+.pond-path li { margin:0; border-top:1px dashed #d4c19d; }
+.pond-path a { display:flex; gap:.65rem; align-items:center; min-height:56px; padding:.35rem .2rem; text-decoration:none; }
+.pond-path a:hover strong { text-decoration:underline; }
+.pond-path small { display:block; color:#596654; }
+.pond-marker { width:2.2rem; height:2.2rem; display:grid; place-items:center; flex:none; border-radius:45% 55% 48% 54%; background:#e3e9d3; color:#4e7155; }
+.pond-path li:nth-child(even) .pond-marker { background:#dce9e8; }
+.pond-recommend .mood-stickers { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pond-recommend .actions { margin-bottom:.55rem; }
+.pond-breathing { max-width:48rem; background:#fbf5e1; }
+.pond-breathing .breathing-stage { background:radial-gradient(ellipse at center,#dae7d5,#e8edda 57%,transparent 58%); padding-block:1.55rem; }
+.pond-breathing .breathing-flower { width:7rem; height:7rem; background:#ecf0d7; }
+.breathing-lotus { width:100%; height:100%; overflow:visible; }
+.breath-petal { transform-origin:70px 96px; transform:rotate(var(--petal-angle)); transition:transform 100ms linear; }
+.sensory-practice { max-width:46rem; }
+.sensory-sheet { display:grid; grid-template-columns:minmax(100px, .55fr) minmax(0,1fr); gap:1rem; align-items:center; animation:book-turn .25s ease-out; }
+.sensory-art { display:grid; position:relative; place-items:center; min-height:10rem; background:#e0e8ce; border-radius:46% 54% 52% 42%; color:#637f61; }
+.sensory-art svg { width:4.3rem; height:4.3rem; }
+.sensory-art span { position:absolute; width:.5rem; height:.5rem; background:#e1b980; border-radius:50%; top:22%; left:24%; }
+.sensory-art span:last-child { top:auto; bottom:23%; left:auto; right:24%; background:#c7abc2; }
+.encouragement-card { display:flex; align-items:center; margin:0 0 .8rem; padding:.5rem .75rem; border-radius:.4rem 1.4rem 1.3rem .4rem; background:var(--tint); animation:book-turn .25s ease-out; }
+.encouragement-card .plant-portrait { width:min(28%,6rem); }
+.encouragement-card blockquote { margin:.3rem; font-size:1.15rem; font-family:var(--journal-serif); }
+.pond-doodle { max-width:45rem; }
+@keyframes book-turn { from { transform:translateX(5px); opacity:.6; } to { transform:translateX(0); opacity:1; } }
+@media(max-width:780px) {
+  .book-library { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .book-spread,.pond-spread { grid-template-columns:minmax(0,1fr); }
+  .book-page { border-inline-start:0; border-top:1px dashed #d5c39e; }
+}
+@media(max-width:430px) {
+  .book-library h2 { font-size:.88rem; }
+  .book-library li { padding:.23rem; }
+  .book-scene { padding:.45rem; }
+  .book-page { padding:.55rem; }
+  .sensory-sheet { grid-template-columns:minmax(0,1fr); }
+  .sensory-art { min-height:6.5rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .book-spread,.sensory-sheet,.encouragement-card { animation:none; }
+  .breath-petal { transform:rotate(var(--petal-rest)); transition:none; }
+}

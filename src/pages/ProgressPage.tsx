@@ -3,7 +3,7 @@ import { GardenIcon, PageTitle } from '../components/GardenUi'
 import { ProgressStats } from '../components/ProgressStats'
 import { TaskReward } from '../components/TaskReward'
 import { badges, dailyMissions, plantCatalog, type BadgeId, type DailyMissionId } from '../data/exploration'
-import { learningTasks } from '../data/tasks'
+import { allLearningTasks } from '../data/tasks'
 import { activityCount } from '../features/gardenGrowth'
 import { localDateKey } from '../features/localDate'
 import type { PlantId } from '../types/materials'
@@ -30,9 +30,9 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
   return <>
     <PageTitle title="我的探索手帳" description="回顧做過的練習，選一件今天想探索的事。" />
     <ProgressStats items={[
-      { label: '情緒圖鑑', value: `${activityCount(state, 'emotion')}／6` },
-      { label: '校園故事', value: `${activityCount(state, 'story')}／6` },
-      { label: '休憩活動', value: `${activityCount(state, 'activity')}／3` },
+      { label: '情緒圖鑑', value: `${activityCount(state, 'emotion')}／${allLearningTasks.filter(({ kind }) => kind === 'emotion').length}` },
+      { label: '校園故事', value: `${activityCount(state, 'story')}／${allLearningTasks.filter(({ kind }) => kind === 'story').length}` },
+      { label: '休憩活動', value: `${activityCount(state, 'activity')}／${allLearningTasks.filter(({ kind }) => kind === 'activity').length}` },
       { label: '植物圖鑑', value: `${unlocked}／${plantCatalog.length}` },
     ]} />
     <div className="exploration-spread">
@@ -79,7 +79,7 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
     <section className="exploration-paper learning-history">
       <h2>已完成的練習</h2>
       {state.completedTaskIds.length
-        ? <ul>{learningTasks.filter(({ id }) => state.completedTaskIds.includes(id)).map(({ id, title }) => <li key={id}>{title}</li>)}</ul>
+        ? <ul>{allLearningTasks.filter(({ id }) => state.completedTaskIds.includes(id)).map(({ id, title }) => <li key={id}>{title}</li>)}</ul>
         : <p>從任一學習區完成一個任務，就能在這裡看見紀錄。</p>}
       <a href="#/garden/catalog">打開植物圖鑑</a>
     </section>

@@ -37,6 +37,6 @@ export function StorySpeech({ text, slow, setSlow }: { text: string; slow: boole
       <button type="button" onClick={controller.stop} disabled={status === 'idle' || status === 'unavailable'}>停止朗讀</button>
       <button type="button" onClick={play}>重新播放</button>
     </div>
-    <p role="status" className="speech-status">{status === 'unavailable' ? '這次無法播放朗讀，你可以繼續閱讀文字。' : status === 'playing' ? '正在朗讀' : status === 'paused' ? '朗讀已暫停' : ''}</p>
+    <p role="status" className="speech-status">{status === 'unavailable' ? '目前無法使用中文語音，你可以繼續閱讀文字。' : status === 'playing' ? '正在朗讀' : status === 'paused' ? '朗讀已暫停' : ''}</p>
   </div>
 }

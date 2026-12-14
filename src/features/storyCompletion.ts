@@ -1,8 +1,8 @@
-import type { Story, TaskId } from '../types/materials.ts'
+import type { StoryId, StoryStage, TaskId } from '../types/materials.ts'
 
-export type StoryResponses = Readonly<Partial<Record<Story['stages'][number]['id'], string>>>
+export type StoryResponses = Readonly<Partial<Record<StoryStage['id'], string>>>
 
-export function getCompletedStoryTask(story: Story, responses: StoryResponses): TaskId | null {
+export function getCompletedStoryTask(story: { id: StoryId; stages: readonly StoryStage[] }, responses: StoryResponses): TaskId | null {
   const allStagesAnswered = story.stages.every((stage) =>
     stage.options.some((option) => option !== undefined && option.id === responses[stage.id]),
   )

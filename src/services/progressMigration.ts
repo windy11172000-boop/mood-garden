@@ -1,4 +1,4 @@
-import { learningTasks } from '../data/tasks.ts'
+import { allLearningTasks, learningTasks } from '../data/tasks.ts'
 import { plantIds } from '../data/exploration.ts'
 import { validPlot } from '../features/gardenGrowth.ts'
 import { isLocalDate } from '../features/localDate.ts'
@@ -64,7 +64,7 @@ function count(value: unknown): boolean {
 export function decodeV3(raw: string): GardenProgressV3 | null {
   const value = parse(raw)
   if (!isRecord(value) || value.schemaVersion !== 2
-    || !stringList(value.completedTaskIds) || !value.completedTaskIds.every((id) => learningTasks.some((task) => task.id === id))
+    || !stringList(value.completedTaskIds) || !value.completedTaskIds.every((id) => allLearningTasks.some((task) => task.id === id))
     || !isRecord(value.plants) || !isRecord(value.checkIn) || !optionalDate(value.checkIn.handledOn)
     || !isRecord(value.games) || !stringList(value.achievementIds) || !isRecord(value.dailyExploration)) return null
   if (!Object.entries(value.plants).every(([id, plant]) => plantIds.some((plantId) => plantId === id)

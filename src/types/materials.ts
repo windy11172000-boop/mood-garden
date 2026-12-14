@@ -1,6 +1,7 @@
 export type EmotionId = 'happy' | 'sad' | 'angry' | 'afraid' | 'calm' | 'nervous'
-export type StoryId = 'fallen-castle' | 'recess-alone' | 'imperfect-test' | 'first-presentation' | 'personal-space' | 'different-ideas'
-export type ActivityId = 'flower-breathing' | 'five-stepping-stones' | 'kind-words'
+export type LegacyStoryId = 'fallen-castle' | 'recess-alone' | 'imperfect-test' | 'first-presentation' | 'personal-space' | 'different-ideas'
+export type StoryId = LegacyStoryId | 'unwanted-nickname' | 'wet-book' | 'mixed-up-note' | 'crowded-slide' | 'my-own-drawing' | 'rainy-field-trip'
+export type ActivityId = 'flower-breathing' | 'five-stepping-stones' | 'kind-words' | 'five-senses' | 'mood-doodle'
 export type PlantId = 'sunflower' | 'forget-me-not' | 'tulip' | 'lavender' | 'daisy' | 'calendula' |
   'cosmos' | 'pansy' | 'dandelion' | 'hyacinth' | 'lily-of-the-valley' | 'hydrangea' |
   'water-lily' | 'rosemary' | 'chamomile' |
@@ -65,7 +66,7 @@ interface StoryContent {
 }
 
 export interface Story extends StoryContent {
-  readonly id: StoryId
+  readonly id: LegacyStoryId
   readonly plantId: PlantId
 }
 

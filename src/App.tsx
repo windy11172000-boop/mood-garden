@@ -3,11 +3,13 @@ import { CheckIn } from './components/CheckIn'
 import { GardenIcon } from './components/GardenUi'
 import { activities } from './data/activities'
 import { emotions } from './data/emotions'
-import { stories } from './data/stories'
+import { pictureBooks } from './data/pictureBooks'
 import { getGardenRoute } from './features/navigation'
-import { ActivityDetail, ActivityLibrary } from './pages/ActivityPages'
+import { ActivityDetail } from './pages/ActivityPages'
+import { ActivityLibrary, PondDoodle, SensoryPractice } from './pages/RestPondPages'
 import HomePage from './pages/HomePage'
-import { EmotionDetail, EmotionLibrary, StoryDetail, StoryLibrary } from './pages/LearningPages'
+import { EmotionDetail, EmotionLibrary } from './pages/LearningPages'
+import { StoryDetail, StoryLibrary } from './pages/PictureBookPages'
 import { SecretGarden } from './pages/SecretGarden'
 import { PlantCatalog } from './pages/PlantCatalog'
 import { ProgressPage } from './pages/ProgressPage'
@@ -16,6 +18,7 @@ import { createGardenProgressService } from './services/gardenProgress'
 import { toGardenProgress } from './services/progressMigration'
 import type { CompleteTask } from './types/gardenUi'
 import type { EmotionId } from './types/materials'
+import type { DrawingStroke } from './types/journal'
 
 export default function App() {
   const [service] = useState(createGardenProgressService)
@@ -24,6 +27,7 @@ export default function App() {
   const [route, setRoute] = useState(() => getGardenRoute(window.location.hash))
   const [showCheckIn, setShowCheckIn] = useState(() => !service.hasHandledCheckIn())
   const [journalPrefill, setJournalPrefill] = useState<readonly EmotionId[]>([])
+  const [journalDrawing, setJournalDrawing] = useState<readonly DrawingStroke[]>()
   const main = useRef<HTMLElement>(null)
   const previousRoute = useRef(route)
 
@@ -35,7 +39,7 @@ export default function App() {
   useEffect(() => {
     function changeRoute() {
       const next = getGardenRoute(window.location.hash)
-      if (next !== 'journal') setJournalPrefill([])
+      if (next !== 'journal') { setJournalPrefill([]); setJournalDrawing(undefined) }
       setRoute(next)
     }
     const unsubscribe = service.subscribe(refresh)
@@ -75,7 +79,7 @@ export default function App() {
 
   const [area, id] = route.split('/')
   const emotion = emotions.find((item) => item.id === id)
-  const story = stories.find((item) => item.id === id)
+  const story = pictureBooks.find((item) => item.id === id)
   const activity = activities.find((item) => item.id === id)
 
   return <>
@@ -105,13 +109,18 @@ export default function App() {
       <div key={route}>
         {area === 'emotions' ? emotion ? <EmotionDetail emotion={emotion} completeTask={completeTask} /> : <EmotionLibrary />
           : area === 'stories' ? story ? <StoryDetail story={story} completeTask={completeTask} /> : <StoryLibrary />
-            : area === 'activities' ? activity ? <ActivityDetail activity={activity} completeTask={completeTask} /> : <ActivityLibrary />
+            : route === 'activities/five-senses' ? <SensoryPractice completeTask={completeTask} />
+              : route === 'activities/mood-doodle' ? <PondDoodle completeTask={completeTask} openJournal={(drawing) => {
+                setJournalDrawing(drawing)
+                window.location.hash = '#/journal'
+              }} />
+              : area === 'activities' ? activity ? <ActivityDetail activity={activity} completeTask={completeTask} /> : <ActivityLibrary />
               : route === 'garden/catalog' ? <PlantCatalog state={state} />
                 : area === 'garden' ? <SecretGarden state={state} plantSeed={update(service.plantSeed)}
                   water={update(service.water)} reset={update(service.resetProgress)} />
                   : area === 'progress' ? <ProgressPage state={state} claimDaily={update(service.claimDaily)}
                     claimBadge={update(service.claimBadge)} />
-                    : area === 'journal' ? <MoodJournal key={journalPrefill.join(',')} prefill={journalPrefill} />
+                    : area === 'journal' ? <MoodJournal key={journalPrefill.join(',')} prefill={journalPrefill} importedDrawing={journalDrawing} />
                       : <HomePage progress={toGardenProgress(state)} openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>

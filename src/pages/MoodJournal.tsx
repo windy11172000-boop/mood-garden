@@ -8,7 +8,7 @@ import { emotions } from '../data/emotions'
 import { calendarDates, shiftMonth, weekDates, weeklyReview } from '../features/journalDates'
 import { localDateKey } from '../features/localDate'
 import { createJournalStorage, JOURNAL_KEY, type JournalResult } from '../services/journal'
-import { bodySignals, noteLimit, selfTalkLimit, situations, type JournalDraft, type JournalEntry } from '../types/journal'
+import { bodySignals, noteLimit, selfTalkLimit, situations, type DrawingStroke, type JournalDraft, type JournalEntry } from '../types/journal'
 import type { EmotionId } from '../types/materials'
 
 const tabs = [['write', '寫一筆'], ['calendar', '心情月曆'], ['week', '每週回顧']] as const
@@ -30,14 +30,16 @@ function errorMessage(result: JournalResult) {
   return '目前無法存取本機日記。這次的內容仍在畫面上，請保留此頁後再試。'
 }
 
-export function MoodJournal({ prefill = [] }: { prefill?: readonly EmotionId[] }) {
+export function MoodJournal({ prefill = [], importedDrawing }: {
+  prefill?: readonly EmotionId[]; importedDrawing?: readonly DrawingStroke[]
+}) {
   const [storage] = useState(createJournalStorage)
   const [entries, setEntries] = useState(storage.read)
   const [tab, setTab] = useState<typeof tabs[number][0]>('write')
   const [day, setDay] = useState(localDateKey)
   const [month, setMonth] = useState(() => shiftMonth(localDateKey(), 0))
   const [week, setWeek] = useState(0)
-  const [draft, setDraft] = useState<JournalDraft>(() => ({ date: day, emotions: prefill }))
+  const [draft, setDraft] = useState<JournalDraft>(() => ({ date: day, emotions: prefill, drawing: importedDrawing }))
   const [editing, setEditing] = useState<JournalEntry>()
   const [draftId, setDraftId] = useState(() => crypto.randomUUID())
   const [drawing, setDrawing] = useState(false)

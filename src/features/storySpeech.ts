@@ -26,8 +26,12 @@ export function createStorySpeech(
       const voices = speaker.getVoices()
       const voice = voices.find(({ lang }) => lang.toLowerCase().replace('_', '-') === 'zh-tw')
         ?? voices.find(({ lang }) => /^(zh|cmn)([-_]|$)/i.test(lang))
-      utterance.lang = voice?.lang ?? 'zh-TW'
-      if (voice) utterance.voice = voice
+      if (!voice) {
+        setStatus('unavailable')
+        return
+      }
+      utterance.lang = voice.lang
+      utterance.voice = voice
       utterance.rate = rate
       utterance.onend = () => {
         if (current !== utterance) return

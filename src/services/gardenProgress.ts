@@ -1,5 +1,6 @@
 ﻿import { learningTasks } from '../data/tasks.ts'
 import { isLocalDate, localDateKey } from '../features/localDate.ts'
+import { allLearningTasks } from '../data/tasks.ts'
 import { badges, dailyMissions, type BadgeId, type DailyMissionId } from '../data/exploration.ts'
 import { activityCount, plotLayout, waterPlant, type Planted } from '../features/gardenGrowth.ts'
 import type { PlantId, TaskId } from '../types/materials.ts'
@@ -104,22 +105,23 @@ export function createGardenProgressService(storage: ProgressStorage | null = br
       return () => events.removeEventListener('storage', sync)
     },
     completeTask(taskId: TaskId, date = new Date()): PlantId | null {
-      const task = learningTasks.find(({ id }) => id === taskId)
+      const task = allLearningTasks.find(({ id }) => id === taskId)
       const progress = read()
       const today = localDateKey(date)
       if (!task || !isLocalDate(today)) return null
       const firstCompletion = !progress.completedTaskIds.includes(task.id)
       const todayTasks = progress.dailyExploration[today] ?? []
       if (!firstCompletion && todayTasks.includes(task.id)) return null
-      const existing = progress.plants[task.plantId]
+      const plantId = task.plantId
+      const existing = plantId && progress.plants[plantId]
       save({
         ...progress,
         completedTaskIds: firstCompletion ? [...progress.completedTaskIds, task.id] : progress.completedTaskIds,
-        plants: !firstCompletion || existing ? progress.plants : { ...progress.plants, [task.plantId]: { stage: 'seed' } },
+        plants: !firstCompletion || !plantId || existing ? progress.plants : { ...progress.plants, [plantId]: { stage: 'seed' } },
         growthResources: (progress.growthResources ?? 0) + Number(firstCompletion),
         dailyExploration: { ...progress.dailyExploration, [today]: [...new Set([...todayTasks, task.id])] },
       })
-      return firstCompletion && !existing ? task.plantId : null
+      return firstCompletion && !existing ? plantId ?? null : null
     },
     plantSeed(plantId: PlantId, plot?: number): boolean {
       const progress = read()

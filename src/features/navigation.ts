@@ -1,6 +1,6 @@
-import { activities } from '../data/activities.ts'
+import { restActivities } from '../data/restActivities.ts'
 import { emotions } from '../data/emotions.ts'
-import { stories } from '../data/stories.ts'
+import { pictureBooks } from '../data/pictureBooks.ts'
 
 export const areas = [
   { id: 'emotions', icon: 'book', title: '情緒圖書館', description: '認識六種心情，聽聽身體的小提醒。' },
@@ -13,8 +13,8 @@ const routes = new Set<string>([
   'progress', 'garden/catalog', 'journal',
   ...areas.map(({ id }) => id),
   ...emotions.map(({ id }) => `emotions/${id}`),
-  ...stories.map(({ id }) => `stories/${id}`),
-  ...activities.map(({ id }) => `activities/${id}`),
+  ...pictureBooks.map(({ id }) => `stories/${id}`),
+  ...restActivities.map(({ id }) => `activities/${id}`),
 ])
 
 export function getGardenRoute(hash: string) {
