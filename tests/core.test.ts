@@ -7,6 +7,7 @@ import {
   resumeBreathing, startBreathing, stopBreathing,
 } from '../src/features/breathing.ts'
 import { createGardenProgressService, GARDEN_PROGRESS_KEY } from '../src/services/gardenProgress.ts'
+import { V3_PROGRESS_KEY } from '../src/services/progressMigration.ts'
 
 function storageFixture() {
   const values = new Map<string, string>()
@@ -47,23 +48,26 @@ test('收藏完成須種滿十五種植物，重置會清除進度和 Check-in',
 })
 
 test('毀損 JSON、錯誤欄位及重複 ID 可安全處理', () => {
-  const storage = storageFixture()
-  const service = createGardenProgressService(storage)
   for (const raw of ['{', 'null', '[]', '{"version":0}', '{"version":1,"completedTaskIds":true}']) {
+    const storage = storageFixture()
     storage.setItem(GARDEN_PROGRESS_KEY, raw)
+    const service = createGardenProgressService(storage)
     assert.deepEqual(service.readProgress().completedTaskIds, [])
+    assert.equal(service.isPersistent(), false)
   }
+  const storage = storageFixture()
   storage.setItem(GARDEN_PROGRESS_KEY, JSON.stringify({
     version: 1, completedTaskIds: ['unknown', 'emotion.happy', 'emotion.happy', 'custom.story'],
-    earnedSeedIds: ['tulip'], plantedPlantIds: ['tulip', 'sunflower', 'sunflower'],
+    earnedSeedIds: ['unknown-plant'], plantedPlantIds: ['unknown-plant', 'sunflower', 'sunflower'],
     checkIn: { handledOn: '2026-02-31', emotion: 'sad' },
   }))
+  const service = createGardenProgressService(storage)
   assert.deepEqual(service.readProgress(), {
     version: 1, completedTaskIds: ['emotion.happy'], earnedSeedIds: ['sunflower'],
     plantedPlantIds: ['sunflower'], checkIn: { handledOn: null },
   })
   assert.equal(service.completeTask('emotion.sad'), 'forget-me-not')
-  assert.doesNotMatch(storage.getItem(GARDEN_PROGRESS_KEY) ?? '', /custom\.story|tulip|"emotion":/)
+  assert.doesNotMatch(storage.getItem(V3_PROGRESS_KEY) ?? '', /custom\.story|unknown-plant|"emotion":/)
 })
 
 test('未支援的新版本保留原資料，改用暫存進度', () => {
@@ -102,10 +106,10 @@ test('Check-in 只保留單一處理日期，跨日後可重新處理', () => {
   assert.equal(service.hasHandledCheckIn(first), true)
   assert.equal(service.hasHandledCheckIn(second), false)
   service.markCheckInHandled(second)
-  const raw = storage.getItem(GARDEN_PROGRESS_KEY) ?? ''
+  const raw = storage.getItem(V3_PROGRESS_KEY) ?? ''
   assert.deepEqual(JSON.parse(raw), {
-    version: 1, completedTaskIds: [], earnedSeedIds: [], plantedPlantIds: [],
-    checkIn: { handledOn: '2026-12-11' },
+    schemaVersion: 2, completedTaskIds: [], plants: {},
+    checkIn: { handledOn: '2026-12-11' }, games: {}, achievementIds: [], dailyExploration: {},
   })
 })
 

@@ -1,0 +1,82 @@
+.play-map { display:grid; gap:.65rem; padding:.6rem; background:#e8ecd7; border:1px solid #c0c6a0; border-radius:1.2rem .45rem 1.65rem .45rem; }
+.play-stop { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); align-items:center; gap:1.25rem; border-radius:.85rem .25rem .85rem .3rem; padding:.55rem .8rem; background:#fbf2da; border:1px solid #cdbb98; }
+.play-stop:nth-child(2) { background:#e9eff0; }
+.play-stop:nth-child(3) { background:#f5e6d9; }
+.play-stop:nth-child(2) .book-illustration { order:2; }
+.play-stop .book-illustration { max-height:12rem; margin:auto; }
+.play-stop h2 { font-family:var(--journal-serif); margin-bottom:.35rem; }
+.play-stop .play-place { display:inline-block; font-size:.8rem; margin-bottom:.2rem; color:#4f6047; background:#f1e5c5; padding:.16rem .55rem; border-radius:.3rem; transform:rotate(-1deg); }
+.play-stop .play-record { margin:.4rem 0 0; font-size:.82rem; }
+.game-paper { background:#fff9eb; border:1px solid #d4c39c; border-radius:.45rem 1.25rem 1.25rem .45rem; padding:clamp(.65rem,2.5vw,1.15rem); box-shadow:3px 3px #eae0c7; }
+.game-intro { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:1rem; }
+.game-index { font-size:.82rem; color:#4e6452; margin-bottom:.18rem; }
+.game-finish { display:flex; align-items:center; gap:.65rem; border:1px solid #a9b994; border-radius:.6rem; background:#e8efd9; margin:.75rem 0; padding:.55rem .7rem; animation:seed-celebrate 440ms ease-out; }
+.game-finish h2 { margin:0 0 .2rem; }
+.game-badge-art { width:3.8rem; height:3.8rem; flex:none; }
+@keyframes seed-celebrate { from { opacity:.65; transform:scale(.975); } to { opacity:1; transform:scale(1); } }
+.memory-table { max-width:55rem; background:#f4eacf; }
+.memory-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.memory-intro { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; gap:.65rem; margin-top:.65rem; }
+.memory-intro p { margin:0; }
+.memory-note { min-height:1.6rem; margin:.55rem 0; }
+.memory-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; padding:.65rem; max-width:35rem; margin-inline:auto; background:#d9c59f; box-shadow:inset 0 0 0 2px #cbb081; border-radius:.85rem; }
+.memory-size-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.memory-card { display:block; position:relative; min-width:0; min-height:76px; aspect-ratio:4/5; width:100%; max-width:7rem; justify-self:center; padding:0; border:0; border-radius:.65rem; background:#5d7e66; color:#fff7d9; box-shadow:0 .17rem 0 #9b875b; perspective:420px; }
+.memory-card:hover,.memory-card:not(:disabled):hover { background:#68866a; }
+.memory-back,.memory-front { display:grid; place-items:center; position:absolute; inset:.28rem; border-radius:.5rem; }
+.memory-back { border:1px dashed #bfd2ad; background:repeating-linear-gradient(136deg,#587a60,#587a60 9px,#618468 9px,#618468 10px); }
+.memory-back svg { width:76%; height:85%; }
+.memory-front { background:#fff1c9; border:1px solid #e3ca95; color:#415848; animation:card-turn .24s ease-out; }
+.is-open .memory-back { visibility:hidden; }
+.is-matched .memory-front { background:#e3efd3; border-color:#a4bc8d; animation:seed-celebrate 320ms ease-out; }
+.memory-front strong { font-family:var(--journal-serif); font-size:clamp(1rem,4vw,1.6rem); }
+.game-animal { width:min(85%,112px); max-height:100%; display:block; }
+.memory-review { padding-inline-start:1.1rem; }
+@keyframes card-turn { from { transform:rotateY(75deg); opacity:.6; } to { transform:rotateY(0); opacity:1; } }
+.detective-spread,.toolbox-spread { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:.65rem; align-items:start; }
+.detective-case { background:#f5f4e6; }
+.detective-scene { position:relative; min-width:0; }
+.detective-scene .book-illustration { border:1px solid #b7bd9f; }
+.clue-pin { position:absolute; min-width:44px; min-height:44px; display:flex; gap:.2rem; justify-content:center; align-items:center; padding:.2rem .38rem; border-radius:50%; background:#fff1b9; border:2px solid #816742; color:#4c4a29; box-shadow:0 2px 0 #66584255; }
+.clue-pin[aria-pressed=true] { animation:seed-celebrate 350ms ease-out; background:#dbe8bd; }
+.pin-0 { top:40%; left:23%; }
+.pin-1 { top:15%; left:73%; }
+.pin-2 { top:63%; left:55%; }
+.lens { display:inline-block; width:.65rem; height:.65rem; border:2px solid currentColor; border-radius:50%; position:relative; }
+.lens::after { content:""; position:absolute; width:.38rem; height:2px; background:currentColor; rotate:45deg; right:-.27rem; bottom:-.05rem; }
+.clue-notebook { padding:.6rem; border-left:.22rem solid #aab993; background:#fff9e5; }
+.clue-notebook h3 span { margin-left:.25rem; font-size:.83rem; color:#506442; }
+.clue-notebook ul { margin:0; padding:0; list-style:none; }
+.clue-notebook button { width:100%; text-align:start; font-size:.85rem; }
+.clue-notebook p { margin:.15rem 0; }
+.clue-notebook .current-clue { color:#354d3e; font-weight:650; }
+.clue-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.detective-answer { margin:.65rem 0; }
+.detective-reasons { align-items:stretch; margin:.5rem 0; }
+.detective-reasons button { text-align:start; }
+.toolbox-case { background:#f7eee0; }
+.toolbox-drop { min-height:10rem; border:1px solid #a18d6c; border-radius:.6rem 1rem .6rem 1rem; padding:.65rem; background:#f4e6c9; }
+.toolbox-drop.drag-over { background:#deeaca; border-color:#587755; }
+.toolbox-chest { display:block; width:min(100%,13rem); height:auto; margin:0 auto .25rem; pointer-events:none; }
+.tool-rack { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.35rem; margin:.55rem 0; }
+.tool-rack button { display:grid; justify-items:center; align-content:center; min-width:0; min-height:82px; padding:.2rem; font-size:.85rem; }
+.tool-illustration { width:2.5rem; height:2.5rem; }
+.game-passport li { display:flex; align-items:center; gap:.45rem; }
+.game-passport small { display:block; }
+.game-passport .unearned { filter:grayscale(.9); opacity:.7; }
+.play-link { min-width:44px; }
+@media (max-width:650px) {
+  .play-stop,.game-intro,.memory-intro,.detective-spread,.toolbox-spread { grid-template-columns:minmax(0,1fr); }
+  .play-stop:nth-child(2) .book-illustration { order:0; }
+  .tool-rack { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .memory-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.26rem; padding:.38rem; }
+}
+@media (max-width:390px) {
+  .header-inner { flex-wrap:wrap; }
+  .header-inner nav { justify-content:flex-start; }
+  .play-stop { padding:.35rem .55rem; gap:.25rem; }
+  .game-finish { align-items:flex-start; padding:.35rem; gap:.35rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .memory-front,.is-matched .memory-front,.game-finish,.clue-pin[aria-pressed=true] { animation:none; }
+}

@@ -11,7 +11,6 @@ const [activity] = activities
 const [inhale, exhale] = activity.phases
 const inhaleMs = inhale.seconds * 1000
 const cycleMs = (inhale.seconds + exhale.seconds) * 1000
-const totalMs = cycleMs * activity.cycles
 
 export function resetBreathing(): BreathingState {
   return { status: 'ready', elapsedMs: 0 }
@@ -35,10 +34,16 @@ export function stopBreathing(state: BreathingState): BreathingState {
   return { ...state, status: 'stopped' }
 }
 
-export function advanceBreathing(state: BreathingState, elapsedMs: number): BreathingState {
+export function advanceBreathing(state: BreathingState, elapsedMs: number, cycles: number = activity.cycles): BreathingState {
   if (state.status !== 'running' || !Number.isFinite(elapsedMs) || elapsedMs <= 0) return state
+  const totalMs = cycleMs * cycles
   const nextElapsed = Math.min(totalMs, state.elapsedMs + elapsedMs)
   return { status: nextElapsed === totalMs ? 'completed' : 'running', elapsedMs: nextElapsed }
+}
+
+export function finishBreathing(state: BreathingState): BreathingState {
+  return (state.status === 'running' || state.status === 'paused') && state.elapsedMs > 0
+    ? { ...state, status: 'completed' } : state
 }
 
 export function getBreathingStep(state: BreathingState) {

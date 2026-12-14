@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { emotions } from '../data/emotions'
 import { GardenDialog } from './GardenDialog'
+import { MoodStickers } from './MoodStickers'
+import type { EmotionId } from '../types/materials'
 
 const responses = [
   { message: '可以花一點時間，留意今天讓你開心的事。', area: 'emotions', label: '情緒圖書館' },
@@ -13,21 +15,20 @@ const responses = [
   { message: '還不知道也可以，心情可以等你慢慢認識。', area: 'emotions', label: '情緒圖書館' },
 ]
 
-const choices = [...emotions.map(({ name }) => name), '好幾種心情混在一起', '我還不確定']
-
-export function CheckIn({ close }: { close: () => void }) {
-  const [choice, setChoice] = useState<number>()
-  const response = choice === undefined ? undefined : responses[choice]
+export function CheckIn({ close, openJournal }: { close: () => void; openJournal: (moods: readonly EmotionId[]) => void }) {
+  const [moods, setMoods] = useState<EmotionId[]>([])
+  const [uncertain, setUncertain] = useState(false)
+  const response = uncertain ? responses[7] : moods.length > 1 ? responses[6]
+    : moods[0] ? responses[emotions.findIndex(({ id }) => id === moods[0])] : undefined
 
   return <GardenDialog title="你現在的心情怎麼樣？" close={close}>
-    <p>想選就選，也可以跳過。你的心情選擇不會儲存。</p>
-    <div className="check-in-grid" role="group" aria-label="選擇此刻的心情">
-      {choices.map((label, index) => <button key={label} aria-pressed={choice === index}
-        onClick={() => setChoice(index)}>{label}</button>)}
-    </div>
+    <p>想選就選，也可以跳過。只有在心情手帳按下儲存，才會留下心情紀錄。</p>
+    <MoodStickers selected={moods} change={(values) => { setMoods(values); setUncertain(false) }} />
+    <button type="button" aria-pressed={uncertain} onClick={() => { setUncertain(!uncertain); setMoods([]) }}>我還不確定</button>
     <div aria-live="polite">{response && <p className="feedback">{response.message}</p>}</div>
     <div className="actions dialog-actions">
       {response && <a className="button" href={`#/${response.area}`} onClick={close}>去{response.label}看看</a>}
+      {moods.length > 0 && <button type="button" onClick={() => openJournal(moods)}>接著寫心情手帳</button>}
       <button className={response ? 'primary' : undefined} onClick={close}>{response ? '完成' : '先跳過'}</button>
     </div>
   </GardenDialog>
