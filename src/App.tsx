@@ -17,7 +17,6 @@ import { MoodJournal } from './pages/MoodJournal'
 import { GameDetail, Playground } from './pages/PlaygroundPages'
 import { games } from './data/playground'
 import { createGardenProgressService } from './services/gardenProgress'
-import { toGardenProgress } from './services/progressMigration'
 import type { CompleteTask } from './types/gardenUi'
 import type { EmotionId } from './types/materials'
 import type { DrawingStroke } from './types/journal'
@@ -126,7 +125,7 @@ export default function App() {
                     claimBadge={update(service.claimBadge)} />
                     : area === 'journal' ? <MoodJournal key={journalPrefill.join(',')} prefill={journalPrefill} importedDrawing={journalDrawing} />
                       : area === 'play' ? game ? <GameDetail game={game} finish={update(service.completeGame)} /> : <Playground state={state} />
-                        : <HomePage progress={toGardenProgress(state)} gamesCompleted={games.filter(({ id }) => state.games[id]).length}
+                        : <HomePage state={state}
                           openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>

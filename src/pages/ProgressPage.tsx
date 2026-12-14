@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { GardenIcon, PageTitle } from '../components/GardenUi'
+import { PageTitle } from '../components/GardenUi'
+import { ExplorationBadge } from '../components/ExplorationBadge'
 import { GameBadge } from '../components/PlaygroundIllustrations'
 import { games } from '../data/playground'
-import { ProgressStats } from '../components/ProgressStats'
 import { TaskReward } from '../components/TaskReward'
-import { badges, dailyMissions, plantCatalog, type BadgeId, type DailyMissionId } from '../data/exploration'
+import { badges, dailyMissions, type BadgeId, type DailyMissionId } from '../data/exploration'
 import { allLearningTasks } from '../data/tasks'
 import { activityCount } from '../features/gardenGrowth'
 import { localDateKey } from '../features/localDate'
+import { collectionOverview } from '../features/collectionOverview'
 import type { PlantId } from '../types/materials'
 import type { GardenProgressV3 } from '../types/progress'
 
@@ -28,15 +29,20 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
       window.removeEventListener('focus', refresh)
     }
   }, [])
-  const unlocked = plantCatalog.filter(({ id }) => state.plants[id]).length
+  const { unlocked, total } = collectionOverview(state.plants)
+  const tracks = ([
+    ['emotion', '情緒圖鑑'], ['story', '校園故事'], ['activity', '休憩活動'],
+  ] as const).map(([kind, label]) => ({
+    label, count: activityCount(state, kind), max: allLearningTasks.filter((task) => task.kind === kind).length,
+  }))
   return <>
     <PageTitle title="我的探索手帳" description="回顧做過的練習，選一件今天想探索的事。" />
-    <ProgressStats items={[
-      { label: '情緒圖鑑', value: `${activityCount(state, 'emotion')}／${allLearningTasks.filter(({ kind }) => kind === 'emotion').length}` },
-      { label: '校園故事', value: `${activityCount(state, 'story')}／${allLearningTasks.filter(({ kind }) => kind === 'story').length}` },
-      { label: '休憩活動', value: `${activityCount(state, 'activity')}／${allLearningTasks.filter(({ kind }) => kind === 'activity').length}` },
-      { label: '植物圖鑑', value: `${unlocked}／${plantCatalog.length}` },
-    ]} />
+    <ul className="exploration-tracks">
+      {[...tracks, { label: '植物圖鑑已解鎖', count: unlocked, max: total }].map(({ label, count, max }) => <li key={label}>
+        <span>{label} <strong>{count}／{max}</strong></span>
+        <progress aria-label={label} value={count} max={max} />
+      </li>)}
+    </ul>
     <div className="exploration-spread">
       <section className="exploration-paper">
         <h2>每日探索</h2><p className="muted"><time dateTime={today}>{today}</time> · 可用成長露水 {state.growthResources ?? 0} 滴</p>
@@ -45,7 +51,7 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
             const done = state.dailyExploration[today]?.some((id) => id.startsWith(`${mission.id}.`))
             const claimed = state.claimedDaily?.[today]?.includes(mission.id)
             return <li key={mission.id}>
-              <div><strong>{mission.name}</strong><small>{claimed ? '今日已領取' : done ? '已完成，可領獎勵' : '還沒探索'}</small></div>
+              <div><strong>{mission.name}</strong><small className={claimed ? 'mission-stamp' : undefined}>{claimed ? '今日已領取' : done ? '已完成，可領獎勵' : '還沒探索'}</small></div>
               {claimed ? null : done ? <button onClick={() => {
                 if (claimDaily(mission.id)) {
                   setReward(state.plants[mission.seed] ? undefined : mission.seed)
@@ -63,7 +69,7 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
           {badges.map((badge) => {
             const claimed = state.achievementIds.includes(badge.id)
             return <li key={badge.id}>
-              <GardenIcon name={claimed ? 'flower' : 'seed'} />
+              <ExplorationBadge id={badge.id} earned={claimed} />
               <div><strong>{badge.name}</strong><small>{badge.hint} · {claimed ? '已領取' : `${Math.min(activityCount(state, badge.kind), badge.count)}／${badge.count}`}</small></div>
               {!claimed && activityCount(state, badge.kind) >= badge.count && <button onClick={() => {
                 if (claimBadge(badge.id)) {

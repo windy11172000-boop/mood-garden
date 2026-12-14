@@ -3,12 +3,22 @@ import { test } from 'node:test'
 import { badges, dailyMissions, plantCatalog } from '../src/data/exploration.ts'
 import { learningTasks } from '../src/data/tasks.ts'
 import { plotLayout } from '../src/features/gardenGrowth.ts'
+import { collectionOverview } from '../src/features/collectionOverview.ts'
 import { getGardenRoute } from '../src/features/navigation.ts'
 import { createGardenProgressService, GARDEN_PROGRESS_KEY } from '../src/services/gardenProgress.ts'
 import { V3_PROGRESS_KEY } from '../src/services/progressMigration.ts'
 
 const today = new Date(2026, 11, 14, 23, 55)
 const tomorrow = new Date(2026, 11, 15, 0, 5)
+
+test('共用收藏數區分已解鎖、待種、已種植和已開花', () => {
+  const growth = { plantedOn: null, lastWateredOn: null, wateringCount: 0 }
+  assert.deepEqual(collectionOverview({
+    sunflower: { stage: 'bloomed', ...growth },
+    tulip: { stage: 'sprout', ...growth },
+    daisy: { stage: 'seed' },
+  }), { unlocked: 3, total: 24, seeds: 1, blooms: 1, planted: 2 })
+})
 
 function fixture() {
   const data = new Map<string, string>()

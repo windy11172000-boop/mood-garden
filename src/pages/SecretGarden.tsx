@@ -4,6 +4,7 @@ import { GardenIcon, PageTitle } from '../components/GardenUi'
 import { GardenLandscape } from '../components/GardenLandscape'
 import { PlantPortrait } from '../components/PlantPortrait'
 import { plantCatalog } from '../data/exploration'
+import { collectionOverview } from '../features/collectionOverview'
 import { nextStage, plotLayout, stageNames, type Planted } from '../features/gardenGrowth'
 import type { PlantId } from '../types/materials'
 import type { GardenProgressV3 } from '../types/progress'
@@ -27,13 +28,12 @@ export function SecretGarden({ state, plantSeed, water, reset, exchangeGameSeed 
   const grown = current && current.stage !== 'seed' ? current : undefined
   const next = grown && nextStage(grown.stage)
   const resources = state.growthResources ?? 0
-  const blooms = plantCatalog.filter(({ id }) => state.plants[id]?.stage === 'bloomed').length
-  const unlocked = plantCatalog.filter(({ id }) => state.plants[id]).length
+  const { blooms, unlocked, total } = collectionOverview(state.plants)
 
   return <>
     <div className="garden-heading">
       <PageTitle title="我的秘密花園" description="把學習得來的種子種下，陪它慢慢長大。" />
-      <a href="#/garden/catalog" className="button">打開植物圖鑑 · {unlocked}／{plantCatalog.length}</a>
+      <a href="#/garden/catalog" className="button">植物圖鑑已解鎖 {unlocked}／{total}</a>
     </div>
     <div className="garden-workspace">
       <section className="seed-tray" aria-labelledby="seed-tray-title">
@@ -68,7 +68,7 @@ export function SecretGarden({ state, plantSeed, water, reset, exchangeGameSeed 
                 selectSeed(undefined)
                 setNotice(`種下了${selectedSeed.name}！可以澆第一次水了。`)
               }}>
-              {item && stage ? <><PlantPortrait id={item.id} stage={stage} /><span>{item.name}</span></>
+              {item && stage ? <><PlantPortrait key={stage} id={item.id} stage={stage} /><span>{item.name}</span></>
                 : <span className="empty-plot">{selectedSeed ? '種在這裡' : '空花圃'}</span>}
             </button>
           })}
@@ -79,7 +79,11 @@ export function SecretGarden({ state, plantSeed, water, reset, exchangeGameSeed 
         {plant && grown ? <>
           <div className="care-portrait">
             <PlantPortrait id={plant.id} stage={grown.stage} />
-            {splash > 0 && <span key={splash} className="watering-drops" aria-hidden="true"><i /><i /><i /></span>}
+            {splash > 0 && <span key={splash} className="watering-action" aria-hidden="true">
+              <svg viewBox="0 0 76 55"><path d="M52 20q25-12 17 9l-11 8M29 40 13 22l-8 6 22 22" fill="none" stroke="#476957" strokeWidth="5" strokeLinecap="round" />
+                <path d="M25 18h34l-5 31H29z" fill="#aac4ac" stroke="#476957" strokeWidth="3" /><path d="M33 25v13" stroke="#e9f1ce" strokeWidth="3" strokeLinecap="round" /></svg>
+              <span className="watering-drops"><i /><i /><i /></span>
+            </span>}
           </div>
           <p><strong>現在是{stageNames[grown.stage]}</strong></p>
           <p>{plant.description}</p>

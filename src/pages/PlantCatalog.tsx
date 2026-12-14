@@ -5,20 +5,22 @@ import { PlantPortrait } from '../components/PlantPortrait'
 import { plantCatalog } from '../data/exploration'
 import { learningTasks } from '../data/tasks'
 import { games } from '../data/playground'
+import { collectionOverview } from '../features/collectionOverview'
 import type { GardenProgressV3 } from '../types/progress'
 
 export function PlantCatalog({ state }: { state: GardenProgressV3 }) {
   const [selected, setSelected] = useState<typeof plantCatalog[number]>()
-  const unlocked = plantCatalog.filter(({ id }) => state.plants[id]).length
+  const { unlocked, total } = collectionOverview(state.plants)
   const task = selected && learningTasks.find(({ id }) => id === selected.taskId)
   return <>
-    <PageTitle title="植物圖鑑" description={`已解鎖 ${unlocked}／${plantCatalog.length} 種植物`}
+    <PageTitle title="植物圖鑑" description={`已解鎖 ${unlocked}／${total} 種植物`}
       back={{ to: 'garden', label: '回秘密花園' }} />
     <ol className="botanical-index">
-      {plantCatalog.map((plant) => <li key={plant.id}>
-        <button className={state.plants[plant.id] ? 'catalog-plant' : 'catalog-plant locked'} onClick={() => setSelected(plant)}>
+      {plantCatalog.map((plant, index) => <li key={plant.id}>
+        <button className={state.plants[plant.id] ? 'catalog-plant' : 'catalog-plant locked'} aria-label={`${plant.name}，${state.plants[plant.id] ? '已解鎖' : '尚未解鎖'}`} onClick={() => setSelected(plant)}>
+          <small className="specimen-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
           <PlantPortrait id={plant.id} stage="bloomed" />
-          <strong>{plant.name}</strong><small>{state.plants[plant.id] ? '已解鎖' : '尚未解鎖'}</small>
+          <strong>{plant.name}</strong><small className="specimen-stamp">{state.plants[plant.id] ? '已收藏' : '待解鎖'}</small>
         </button>
       </li>)}
     </ol>

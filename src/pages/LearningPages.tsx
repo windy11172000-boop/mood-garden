@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { PageTitle, Placeholder } from '../components/GardenUi'
+import { PageTitle } from '../components/GardenUi'
+import { MoodFace } from '../components/MoodStickers'
 import { TaskReward } from '../components/TaskReward'
 import { emotions } from '../data/emotions'
 import type { CompleteTask } from '../types/gardenUi'
@@ -10,9 +11,9 @@ const emotionTones = ['yellow', 'blue', 'pink', 'purple', 'green', 'peach']
 export function EmotionLibrary() {
   return <>
     <PageTitle title="情緒圖書館" description="選一位精靈，認識一種心情。" />
-    <div className="card-grid">
+    <div className="card-grid emotion-album">
       {emotions.map((emotion, index) => <a className="tile" key={emotion.id} href={`#/emotions/${emotion.id}`}>
-        <Placeholder tone={emotionTones[index]} icon="flower" />
+        <span className={`emotion-album-art tone-${emotionTones[index]}`}><MoodFace id={emotion.id} /></span>
         <h2>{emotion.name}</h2>
         <p>{emotion.character.name} {emotion.character.englishName}</p>
       </a>)}
