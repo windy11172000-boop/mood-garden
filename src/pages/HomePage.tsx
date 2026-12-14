@@ -1,5 +1,6 @@
 import { GardenIcon, Placeholder } from '../components/GardenUi'
 import { JournalBotanical } from '../components/JournalBotanical'
+import { ProgressStats } from '../components/ProgressStats'
 import { areas } from '../features/navigation'
 import type { GardenProgress } from '../types/progress'
 
@@ -28,11 +29,12 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
     </section>
     <section className="progress-summary" aria-labelledby="progress-title">
       <h2 id="progress-title">我的學習進度</h2>
-      <dl className="stat-grid">
-        <div><dt>已完成學習任務</dt><dd>{progress.completedTaskIds.length} <span>個</span></dd></div>
-        <div><dt>已種植植物</dt><dd>{progress.plantedPlantIds.length} <span>株</span></dd></div>
-        <div><dt>尚未種植的種子</dt><dd>{progress.earnedSeedIds.length - progress.plantedPlantIds.length} <span>顆</span></dd></div>
-      </dl>
+      <ProgressStats items={[
+        { label: '已完成學習任務', value: <>{progress.completedTaskIds.length} <span>個</span></> },
+        { label: '已種植植物', value: <>{progress.plantedPlantIds.length} <span>株</span></> },
+        { label: '尚未種植的種子', value: <>{progress.earnedSeedIds.length - progress.plantedPlantIds.length} <span>顆</span></> },
+      ]} />
+      <a className="button" href="#/progress">打開探索手帳</a>
     </section>
   </>
 }

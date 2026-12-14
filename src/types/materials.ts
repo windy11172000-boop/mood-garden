@@ -3,7 +3,8 @@ export type StoryId = 'fallen-castle' | 'recess-alone' | 'imperfect-test' | 'fir
 export type ActivityId = 'flower-breathing' | 'five-stepping-stones' | 'kind-words'
 export type PlantId = 'sunflower' | 'forget-me-not' | 'tulip' | 'lavender' | 'daisy' | 'calendula' |
   'cosmos' | 'pansy' | 'dandelion' | 'hyacinth' | 'lily-of-the-valley' | 'hydrangea' |
-  'water-lily' | 'rosemary' | 'chamomile'
+  'water-lily' | 'rosemary' | 'chamomile' |
+  'iris' | 'lotus' | 'orchid' | 'camellia' | 'violet' | 'poppy' | 'jasmine' | 'oxalis' | 'echeveria'
 
 export type TaskId = `emotion.${EmotionId}` | `story.${StoryId}` | `activity.${ActivityId}`
 export type SELCompetency = '自我覺察' | '自我管理' | '社會覺察' | '人際技巧' | '負責任的決定'

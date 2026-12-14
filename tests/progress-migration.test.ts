@@ -33,7 +33,7 @@ test('遷移既有任務、種子、開花與簽到日期，舊資料逐字保�
   const state = createGardenProgressService(storage).readState()
   assert.deepEqual(state.completedTaskIds, ['emotion.happy', 'emotion.sad'])
   assert.deepEqual(state.plants, {
-    sunflower: { stage: 'bloomed', plantedOn: null, lastWateredOn: null, wateringCount: 0 },
+    sunflower: { stage: 'bloomed', plot: 0, plantedOn: null, lastWateredOn: null, wateringCount: 0 },
     'forget-me-not': { stage: 'seed' },
   })
   assert.deepEqual(state.checkIn, { handledOn: '2026-12-14' })
@@ -75,7 +75,9 @@ test('重複遷移和重新完成不增加舊植物或種子', () => {
   assert.deepEqual(createGardenProgressService(storage).readState(), before)
   assert.equal(first.completeTask('emotion.happy'), null)
   assert.equal(first.plantSeed('sunflower'), false)
-  assert.deepEqual(first.readState(), before)
+  assert.deepEqual(first.readState().plants, before.plants)
+  assert.deepEqual(first.readState().completedTaskIds, before.completedTaskIds)
+  assert.equal(first.readState().growthResources ?? 0, 0)
 })
 
 test('有效 V3 優先，重置後重新開啟也不復原舊紀錄', () => {

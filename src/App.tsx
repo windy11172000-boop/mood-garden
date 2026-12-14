@@ -9,13 +9,15 @@ import { ActivityDetail, ActivityLibrary } from './pages/ActivityPages'
 import HomePage from './pages/HomePage'
 import { EmotionDetail, EmotionLibrary, StoryDetail, StoryLibrary } from './pages/LearningPages'
 import { SecretGarden } from './pages/SecretGarden'
+import { PlantCatalog } from './pages/PlantCatalog'
+import { ProgressPage } from './pages/ProgressPage'
 import { createGardenProgressService } from './services/gardenProgress'
+import { toGardenProgress } from './services/progressMigration'
 import type { CompleteTask } from './types/gardenUi'
-import type { PlantId } from './types/materials'
 
 export default function App() {
   const [service] = useState(createGardenProgressService)
-  const [progress, setProgress] = useState(service.readProgress)
+  const [state, setState] = useState(service.readState)
   const [storageStatus, setStorageStatus] = useState(service.getStorageStatus)
   const [route, setRoute] = useState(() => getGardenRoute(window.location.hash))
   const [showCheckIn, setShowCheckIn] = useState(() => !service.hasHandledCheckIn())
@@ -23,7 +25,7 @@ export default function App() {
   const previousRoute = useRef(route)
 
   const refresh = useCallback(() => {
-    setProgress(service.readProgress())
+    setState(service.readState())
     setStorageStatus(service.getStorageStatus())
   }, [service])
 
@@ -50,10 +52,12 @@ export default function App() {
     return reward
   }, [service, refresh])
 
-  function plantSeed(id: PlantId) {
-    const planted = service.plantSeed(id)
-    refresh()
-    return planted
+  function update<T extends unknown[], R>(action: (...args: T) => R) {
+    return (...args: T) => {
+      const result = action(...args)
+      refresh()
+      return result
+    }
   }
 
   function closeCheckIn() {
@@ -95,11 +99,12 @@ export default function App() {
         {area === 'emotions' ? emotion ? <EmotionDetail emotion={emotion} completeTask={completeTask} /> : <EmotionLibrary />
           : area === 'stories' ? story ? <StoryDetail story={story} completeTask={completeTask} /> : <StoryLibrary />
             : area === 'activities' ? activity ? <ActivityDetail activity={activity} completeTask={completeTask} /> : <ActivityLibrary />
-              : area === 'garden' ? <SecretGarden progress={progress} plantSeed={plantSeed} reset={() => {
-                service.resetProgress()
-                refresh()
-              }} />
-                : <HomePage progress={progress} openCheckIn={() => setShowCheckIn(true)} />}
+              : route === 'garden/catalog' ? <PlantCatalog state={state} />
+                : area === 'garden' ? <SecretGarden state={state} plantSeed={update(service.plantSeed)}
+                  water={update(service.water)} reset={update(service.resetProgress)} />
+                  : area === 'progress' ? <ProgressPage state={state} claimDaily={update(service.claimDaily)}
+                    claimBadge={update(service.claimBadge)} />
+                    : <HomePage progress={toGardenProgress(state)} openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>
     <footer className="site-footer">

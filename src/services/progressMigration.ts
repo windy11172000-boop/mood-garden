@@ -1,4 +1,6 @@
 import { learningTasks } from '../data/tasks.ts'
+import { plantIds } from '../data/exploration.ts'
+import { validPlot } from '../features/gardenGrowth.ts'
 import { isLocalDate } from '../features/localDate.ts'
 import type { GardenProgress, GardenProgressV3, PlantProgress } from '../types/progress.ts'
 
@@ -65,18 +67,22 @@ export function decodeV3(raw: string): GardenProgressV3 | null {
     || !stringList(value.completedTaskIds) || !value.completedTaskIds.every((id) => learningTasks.some((task) => task.id === id))
     || !isRecord(value.plants) || !isRecord(value.checkIn) || !optionalDate(value.checkIn.handledOn)
     || !isRecord(value.games) || !stringList(value.achievementIds) || !isRecord(value.dailyExploration)) return null
-  if (!Object.entries(value.plants).every(([id, plant]) => learningTasks.some(({ plantId }) => plantId === id)
+  if (!Object.entries(value.plants).every(([id, plant]) => plantIds.some((plantId) => plantId === id)
     && isRecord(plant) && (plant.stage === 'seed' || (
-      (plant.stage === 'growing' || plant.stage === 'bloomed') && optionalDate(plant.plantedOn)
+      ['planted', 'sprout', 'seedling', 'growing', 'bloomed'].some((stage) => stage === plant.stage)
+      && (plant.plot === undefined || (typeof plant.plot === 'number' && validPlot(plant.plot))) && optionalDate(plant.plantedOn)
       && optionalDate(plant.lastWateredOn) && count(plant.wateringCount))))) return null
   if (!Object.entries(value.games).every(([id, plays]) =>
     ['expression-match', 'emotion-detective', 'mood-toolbox'].includes(id) && count(plays))) return null
   if (!Object.entries(value.dailyExploration).every(([date, ids]) => isLocalDate(date) && stringList(ids))) return null
+  if (value.growthResources !== undefined && !count(value.growthResources)) return null
+  if (value.claimedDaily !== undefined && (!isRecord(value.claimedDaily)
+    || !Object.entries(value.claimedDaily).every(([date, ids]) => isLocalDate(date) && stringList(ids)))) return null
   return value as unknown as GardenProgressV3
 }
 
 export function toGardenProgress(progress: GardenProgressV3): GardenProgress {
-  const ids = learningTasks.map(({ plantId }) => plantId)
+  const ids = plantIds
   return {
     version: 1,
     completedTaskIds: progress.completedTaskIds,

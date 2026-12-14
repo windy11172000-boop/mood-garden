@@ -10,6 +10,7 @@ export const areas = [
 ] as const
 
 const routes = new Set<string>([
+  'progress', 'garden/catalog',
   ...areas.map(({ id }) => id),
   ...emotions.map(({ id }) => `emotions/${id}`),
   ...stories.map(({ id }) => `stories/${id}`),

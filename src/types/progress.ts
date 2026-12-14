@@ -15,7 +15,8 @@ export interface GardenProgress {
 export type PlantProgress =
   | { readonly stage: 'seed' }
   | {
-    readonly stage: 'growing' | 'bloomed'
+    readonly stage: 'planted' | 'sprout' | 'seedling' | 'growing' | 'bloomed'
+    readonly plot?: number
     readonly plantedOn: string | null
     readonly lastWateredOn: string | null
     readonly wateringCount: number
@@ -29,4 +30,6 @@ export interface GardenProgressV3 {
   readonly games: Readonly<Partial<Record<'expression-match' | 'emotion-detective' | 'mood-toolbox', number>>>
   readonly achievementIds: readonly string[]
   readonly dailyExploration: Readonly<Partial<Record<string, readonly string[]>>>
+  readonly growthResources?: number
+  readonly claimedDaily?: Readonly<Partial<Record<string, readonly string[]>>>
 }

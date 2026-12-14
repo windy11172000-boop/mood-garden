@@ -1,5 +1,7 @@
 ﻿import { learningTasks } from '../data/tasks.ts'
 import { isLocalDate, localDateKey } from '../features/localDate.ts'
+import { badges, dailyMissions, type BadgeId, type DailyMissionId } from '../data/exploration.ts'
+import { activityCount, plotLayout, waterPlant, type Planted } from '../features/gardenGrowth.ts'
 import type { PlantId, TaskId } from '../types/materials.ts'
 import type { GardenProgressV3 } from '../types/progress.ts'
 import { decodeV3, emptyProgress, migrateV2, toGardenProgress, V3_PROGRESS_KEY } from './progressMigration.ts'
@@ -23,11 +25,16 @@ export function createGardenProgressService(storage: ProgressStorage | null = br
   let initialized = false
 
   function save(progress: GardenProgressV3) {
-    snapshot = progress
+    const plants = { ...progress.plants }
+    plotLayout(plants).forEach((id, plot) => {
+      const plant = id && plants[id]
+      if (id && plant && plant.stage !== 'seed' && plant.plot !== plot) plants[id] = { ...plant, plot }
+    })
+    snapshot = { ...progress, plants }
     initialized = true
     if (!storage || status !== 'persistent') return
     try {
-      const raw = JSON.stringify(progress)
+      const raw = JSON.stringify(snapshot)
       storage.setItem(V3_PROGRESS_KEY, raw)
       if (storage.getItem(V3_PROGRESS_KEY) !== raw) status = 'unavailable'
     } catch {
@@ -96,33 +103,75 @@ export function createGardenProgressService(storage: ProgressStorage | null = br
       events.addEventListener('storage', sync)
       return () => events.removeEventListener('storage', sync)
     },
-    completeTask(taskId: TaskId): PlantId | null {
+    completeTask(taskId: TaskId, date = new Date()): PlantId | null {
       const task = learningTasks.find(({ id }) => id === taskId)
       const progress = read()
-      if (!task || progress.completedTaskIds.includes(task.id)) return null
+      const today = localDateKey(date)
+      if (!task || !isLocalDate(today)) return null
+      const firstCompletion = !progress.completedTaskIds.includes(task.id)
+      const todayTasks = progress.dailyExploration[today] ?? []
+      if (!firstCompletion && todayTasks.includes(task.id)) return null
       const existing = progress.plants[task.plantId]
       save({
         ...progress,
-        completedTaskIds: [...progress.completedTaskIds, task.id],
-        plants: existing ? progress.plants : { ...progress.plants, [task.plantId]: { stage: 'seed' } },
+        completedTaskIds: firstCompletion ? [...progress.completedTaskIds, task.id] : progress.completedTaskIds,
+        plants: !firstCompletion || existing ? progress.plants : { ...progress.plants, [task.plantId]: { stage: 'seed' } },
+        growthResources: (progress.growthResources ?? 0) + Number(firstCompletion),
+        dailyExploration: { ...progress.dailyExploration, [today]: [...new Set([...todayTasks, task.id])] },
       })
-      return existing ? null : task.plantId
+      return firstCompletion && !existing ? task.plantId : null
     },
-    plantSeed(plantId: PlantId): boolean {
+    plantSeed(plantId: PlantId, plot?: number): boolean {
       const progress = read()
       if (progress.plants[plantId]?.stage !== 'seed') return false
+      const plots = plotLayout(progress.plants)
+      const position = plot ?? plots.indexOf(undefined)
+      if (!Number.isInteger(position) || position < 0 || position >= plots.length || plots[position]) return false
       save({
         ...progress,
         plants: { ...progress.plants, [plantId]: {
-          stage: 'bloomed', plantedOn: localDateKey(), lastWateredOn: null, wateringCount: 0,
+          stage: 'planted', plot: position, plantedOn: localDateKey(), lastWateredOn: null, wateringCount: 0,
         } },
+      })
+      return true
+    },
+    water(plantId: PlantId, expectedStage: Planted['stage'], date = new Date()): Planted['stage'] | null {
+      const progress = read()
+      const plant = progress.plants[plantId]
+      if (!plant || plant.stage !== expectedStage) return null
+      const result = waterPlant(plant, progress.growthResources ?? 0, localDateKey(date))
+      if (!result) return null
+      save({ ...progress, growthResources: result.resources, plants: { ...progress.plants, [plantId]: result.plant } })
+      return result.plant.stage
+    },
+    claimDaily(id: DailyMissionId, date = new Date()): boolean {
+      const progress = read()
+      const today = localDateKey(date)
+      const mission = dailyMissions.find((task) => task.id === id)
+      const claimed = progress.claimedDaily?.[today] ?? []
+      if (!mission || !isLocalDate(today) || claimed.includes(id)
+        || !progress.dailyExploration[today]?.some((task) => task.startsWith(`${id}.`))) return false
+      save({
+        ...progress, growthResources: (progress.growthResources ?? 0) + 1,
+        plants: progress.plants[mission.seed] ? progress.plants : { ...progress.plants, [mission.seed]: { stage: 'seed' } },
+        claimedDaily: { ...progress.claimedDaily, [today]: [...claimed, id] },
+      })
+      return true
+    },
+    claimBadge(id: BadgeId): boolean {
+      const progress = read()
+      const badge = badges.find((item) => item.id === id)
+      if (!badge || progress.achievementIds.includes(id) || activityCount(progress, badge.kind) < badge.count) return false
+      save({
+        ...progress, achievementIds: [...progress.achievementIds, id],
+        plants: progress.plants[badge.seed] ? progress.plants : { ...progress.plants, [badge.seed]: { stage: 'seed' } },
       })
       return true
     },
     getUnplantedSeeds,
     getPlantedPlants: () => readProgress().plantedPlantIds,
     getCollectionProgress() {
-      const planted = readProgress().plantedPlantIds.length
+      const planted = readProgress().plantedPlantIds.filter((plant) => learningTasks.some(({ plantId }) => plant === plantId)).length
       return { planted, total: learningTasks.length, isComplete: planted === learningTasks.length }
     },
     hasHandledCheckIn(date = new Date()): boolean {
