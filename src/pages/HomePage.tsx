@@ -6,7 +6,7 @@ import type { GardenProgress } from '../types/progress'
 
 const tones = ['green', 'yellow', 'blue', 'pink']
 
-export default function HomePage({ progress, openCheckIn }: { progress: GardenProgress; openCheckIn: () => void }) {
+export default function HomePage({ progress, gamesCompleted, openCheckIn }: { progress: GardenProgress; gamesCompleted: number; openCheckIn: () => void }) {
   return <>
     <section className="hero" aria-labelledby="welcome-title">
       <div className="hero-copy">
@@ -28,6 +28,9 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
           <Placeholder tone={tones[index]} icon={area.icon} />
           <span className="area-copy"><strong>{area.title}</strong><span>{area.description}</span></span>
         </a>)}
+        <a className="area-tile tone-purple" href="#/play"><Placeholder tone="purple" icon="sun" />
+          <span className="area-copy"><strong>情緒遊樂園</strong><span>翻翻牌、找線索，挑一件合適的心情工具。</span></span>
+        </a>
       </div>
     </section>
     <section className="progress-summary" aria-labelledby="progress-title">
@@ -36,6 +39,7 @@ export default function HomePage({ progress, openCheckIn }: { progress: GardenPr
         { label: '已完成學習任務', value: <>{progress.completedTaskIds.length} <span>個</span></> },
         { label: '已種植植物', value: <>{progress.plantedPlantIds.length} <span>株</span></> },
         { label: '尚未種植的種子', value: <>{progress.earnedSeedIds.length - progress.plantedPlantIds.length} <span>顆</span></> },
+        { label: '遊樂園探索', value: <>{gamesCompleted} <span>款</span></> },
       ]} />
       <a className="button" href="#/progress">打開探索手帳</a>
     </section>

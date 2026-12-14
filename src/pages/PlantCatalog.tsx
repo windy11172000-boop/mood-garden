@@ -4,6 +4,7 @@ import { GardenDialog } from '../components/GardenDialog'
 import { PlantPortrait } from '../components/PlantPortrait'
 import { plantCatalog } from '../data/exploration'
 import { learningTasks } from '../data/tasks'
+import { games } from '../data/playground'
 import type { GardenProgressV3 } from '../types/progress'
 
 export function PlantCatalog({ state }: { state: GardenProgressV3 }) {
@@ -26,7 +27,10 @@ export function PlantCatalog({ state }: { state: GardenProgressV3 }) {
         <PlantPortrait id={selected.id} stage="bloomed" />
       </div>
       {state.plants[selected.id] ? <><p>{selected.description}</p><blockquote>{selected.encouragement}</blockquote></>
-        : <p>{task ? `完成「${task.title}」的學習任務，即可取得種子。` : selected.hint}</p>}
+        : <><p>{task ? `完成「${task.title}」的學習任務，即可取得種子。` : selected.hint}</p>
+          {games.filter(({ seed }) => seed === selected.id).map(({ id, name }) =>
+            <p key={id}>首次完成<a href={`#/play/${id}`}>「{name}」</a>也能取得種子。</p>)}
+        </>}
       <button onClick={() => setSelected(undefined)}>返回圖鑑</button>
     </GardenDialog>}
   </>

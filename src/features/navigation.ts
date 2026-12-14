@@ -1,6 +1,7 @@
 import { restActivities } from '../data/restActivities.ts'
 import { emotions } from '../data/emotions.ts'
 import { pictureBooks } from '../data/pictureBooks.ts'
+import { games } from '../data/playground.ts'
 
 export const areas = [
   { id: 'emotions', icon: 'book', title: '情緒圖書館', description: '認識六種心情，聽聽身體的小提醒。' },
@@ -10,7 +11,8 @@ export const areas = [
 ] as const
 
 const routes = new Set<string>([
-  'progress', 'garden/catalog', 'journal',
+  'progress', 'garden/catalog', 'journal', 'play',
+  ...games.map(({ id }) => `play/${id}`),
   ...areas.map(({ id }) => id),
   ...emotions.map(({ id }) => `emotions/${id}`),
   ...pictureBooks.map(({ id }) => `stories/${id}`),

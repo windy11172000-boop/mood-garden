@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { GardenIcon, PageTitle } from '../components/GardenUi'
+import { GameBadge } from '../components/PlaygroundIllustrations'
+import { games } from '../data/playground'
 import { ProgressStats } from '../components/ProgressStats'
 import { TaskReward } from '../components/TaskReward'
 import { badges, dailyMissions, plantCatalog, type BadgeId, type DailyMissionId } from '../data/exploration'
@@ -76,6 +78,14 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
     </div>
     <p role="status">{notice}</p>
     <TaskReward reward={reward} />
+    <section className="exploration-paper learning-history game-passport">
+      <h2>遊樂園探索</h2>
+      <p>已完成 {games.filter(({ id }) => state.games[id]).length}／{games.length} 款</p>
+      <ul>{games.map((game) => <li key={game.id}>
+        <span className={state.achievementIds.includes(`game.${game.id}`) ? undefined : 'unearned'}><GameBadge id={game.id} /></span>
+        <div><a href={`#/play/${game.id}`}>{game.name}</a><small>{state.games[game.id] ? `已取得「${game.badge}」` : '還沒探索'}</small></div>
+      </li>)}</ul>
+    </section>
     <section className="exploration-paper learning-history">
       <h2>已完成的練習</h2>
       {state.completedTaskIds.length

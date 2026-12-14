@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react'
 import { castNames, type CastId, type PictureBook, type Setting } from '../data/pictureBooks'
+import type { EmotionId } from '../types/materials'
 
 const palette: Record<CastId, readonly [string, string]> = {
   rabbit: ['#fff2dc', '#b47c82'], bear: ['#bd916b', '#546d55'],
   fox: ['#d99069', '#876d99'], cat: ['#d6a67e', '#5d8291'],
 }
 
-function Animal({ id, x, y, pose, worried }: {
-  id: CastId; x: number; y: number; pose: 'sit' | 'talk' | 'stand'; worried: boolean
+const expression: Record<EmotionId, string> = {
+  happy: 'M-20-67q4-7 9 0m21 0q4-7 9 0m-24 10q6 10 14 0Z',
+  sad: 'M-20-71l9 3m21 0 9-3M-5-52q6-7 13 0m13-12q-5 5-1 7 5 0 1-7',
+  angry: 'M-21-74l11 7m19 0 11-7m-22 21q6-6 13 0',
+  afraid: 'M-19-69h2m33 0h2M0-59a4 4 0 1 1 0 8 4 4 0 1 1 0-8Z',
+  calm: 'M-20-69q4 5 9 0m21 0q4 5 9 0m-23 13q6 6 11 0',
+  nervous: 'M-20-72l8 4m22 0 8-4m-24 17q3-5 7-1t8-1',
+}
+
+function Animal({ id, x, y, pose, worried, mood }: {
+  id: CastId; x: number; y: number; pose: 'sit' | 'talk' | 'stand'; worried: boolean; mood?: EmotionId
 }) {
   const [fur, shirt] = palette[id]
   const ears = id === 'rabbit' ? <><ellipse cx="-19" cy="-107" rx="12" ry="27" transform="rotate(-11 -19 -107)" /><ellipse cx="16" cy="-110" rx="12" ry="29" transform="rotate(13 16 -110)" /></>
@@ -24,11 +34,18 @@ function Animal({ id, x, y, pose, worried }: {
     {id === 'fox' && <path d="M-42-66Q-14-65 1-52Q16-73 44-66Q41-44 1-43Q-37-44-42-66Z" fill="#fff0d5" stroke="none" />}
     {id === 'cat' && <path d="M-33-66h-12m13 6-15 2m76-8h14m-15 5 15 3" strokeWidth="1.4" />}
     {id === 'bear' && <ellipse cx="0" cy="-58" rx="19" ry="11" fill="#edd0a7" stroke="none" />}
-    <path d={worried ? 'M-19-68q4-3 8-1m21-1q4-2 8 2M-5-53q5-6 10 0' : 'M-18-68h1m32 0h1M-6-55q6 7 13 0'} fill="none" />
+    <path d={mood ? expression[mood] : worried ? 'M-19-68q4-3 8-1m21-1q4-2 8 2M-5-53q5-6 10 0' : 'M-18-68h1m32 0h1M-6-55q6 7 13 0'} fill="none" />
     <circle cx="0" cy="-62" r="2.2" fill="#654f43" />
     <ellipse cx="-25" cy="-59" rx="5" ry="3" fill="#e8a59c" stroke="none" opacity=".7" />
     <ellipse cx="26" cy="-59" rx="5" ry="3" fill="#e8a59c" stroke="none" opacity=".7" />
   </g>
+}
+
+export function GameAnimal({ id, mood }: { id: CastId; mood: EmotionId }) {
+  return <svg className="game-animal" viewBox="0 0 120 130" aria-hidden="true">
+    <circle cx="60" cy="72" r="48" fill="#fff2cb" />
+    <Animal id={id} mood={mood} x={58} y={142} pose="stand" worried={false} />
+  </svg>
 }
 
 const settings: Record<Setting, ReactNode> = {

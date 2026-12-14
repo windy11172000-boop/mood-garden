@@ -76,6 +76,7 @@ export function decodeV3(raw: string): GardenProgressV3 | null {
     ['expression-match', 'emotion-detective', 'mood-toolbox'].includes(id) && count(plays))) return null
   if (!Object.entries(value.dailyExploration).every(([date, ids]) => isLocalDate(date) && stringList(ids))) return null
   if (value.growthResources !== undefined && !count(value.growthResources)) return null
+  if (value.gameSeedReserve !== undefined && !count(value.gameSeedReserve)) return null
   if (value.claimedDaily !== undefined && (!isRecord(value.claimedDaily)
     || !Object.entries(value.claimedDaily).every(([date, ids]) => isLocalDate(date) && stringList(ids)))) return null
   return value as unknown as GardenProgressV3

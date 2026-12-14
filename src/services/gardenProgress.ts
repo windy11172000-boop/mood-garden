@@ -1,6 +1,7 @@
 ﻿import { learningTasks } from '../data/tasks.ts'
 import { isLocalDate, localDateKey } from '../features/localDate.ts'
 import { allLearningTasks } from '../data/tasks.ts'
+import { games, type GameId } from '../data/playground.ts'
 import { badges, dailyMissions, type BadgeId, type DailyMissionId } from '../data/exploration.ts'
 import { activityCount, plotLayout, waterPlant, type Planted } from '../features/gardenGrowth.ts'
 import type { PlantId, TaskId } from '../types/materials.ts'
@@ -168,6 +169,28 @@ export function createGardenProgressService(storage: ProgressStorage | null = br
         ...progress, achievementIds: [...progress.achievementIds, id],
         plants: progress.plants[badge.seed] ? progress.plants : { ...progress.plants, [badge.seed]: { stage: 'seed' } },
       })
+      return true
+    },
+    completeGame(id: GameId): 'seed' | 'reserve' | 'recorded' {
+      const progress = read()
+      const game = games.find((item) => item.id === id)
+      if (!game || progress.games[id]) return 'recorded'
+      const owned = Boolean(progress.plants[game.seed])
+      const badgeId = `game.${id}`
+      save({
+        ...progress,
+        games: { ...progress.games, [id]: 1 },
+        achievementIds: [...new Set([...progress.achievementIds, badgeId])],
+        plants: owned ? progress.plants : { ...progress.plants, [game.seed]: { stage: 'seed' } },
+        gameSeedReserve: (progress.gameSeedReserve ?? 0) + Number(owned),
+      })
+      return owned ? 'reserve' : 'seed'
+    },
+    exchangeGameSeed(): boolean {
+      const progress = read()
+      const count = progress.gameSeedReserve ?? 0
+      if (count < 1) return false
+      save({ ...progress, gameSeedReserve: count - 1, growthResources: (progress.growthResources ?? 0) + 1 })
       return true
     },
     getUnplantedSeeds,

@@ -28,6 +28,7 @@ export interface GardenProgressV3 {
   readonly plants: Readonly<Partial<Record<PlantId, PlantProgress>>>
   readonly checkIn: CheckInState
   readonly games: Readonly<Partial<Record<'expression-match' | 'emotion-detective' | 'mood-toolbox', number>>>
+  readonly gameSeedReserve?: number
   readonly achievementIds: readonly string[]
   readonly dailyExploration: Readonly<Partial<Record<string, readonly string[]>>>
   readonly growthResources?: number

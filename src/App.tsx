@@ -14,6 +14,8 @@ import { SecretGarden } from './pages/SecretGarden'
 import { PlantCatalog } from './pages/PlantCatalog'
 import { ProgressPage } from './pages/ProgressPage'
 import { MoodJournal } from './pages/MoodJournal'
+import { GameDetail, Playground } from './pages/PlaygroundPages'
+import { games } from './data/playground'
 import { createGardenProgressService } from './services/gardenProgress'
 import { toGardenProgress } from './services/progressMigration'
 import type { CompleteTask } from './types/gardenUi'
@@ -81,6 +83,7 @@ export default function App() {
   const emotion = emotions.find((item) => item.id === id)
   const story = pictureBooks.find((item) => item.id === id)
   const activity = activities.find((item) => item.id === id)
+  const game = games.find((item) => item.id === id)
 
   return <>
     <a className="skip-link" href="#content" onClick={(event) => {
@@ -95,6 +98,7 @@ export default function App() {
         </a>
         <nav aria-label="網站導覽">
           <a className="home-link" href="#/" aria-current={!route ? 'page' : undefined}>首頁</a>
+          <a className="play-link" href="#/play" aria-current={area === 'play' ? 'page' : undefined}>遊樂園</a>
           <a className="garden-link" href="#/garden" aria-current={route === 'garden' ? 'page' : undefined}>
             <GardenIcon name="sprout" /> <span>我的秘密花園</span>
           </a>
@@ -117,11 +121,13 @@ export default function App() {
               : area === 'activities' ? activity ? <ActivityDetail activity={activity} completeTask={completeTask} /> : <ActivityLibrary />
               : route === 'garden/catalog' ? <PlantCatalog state={state} />
                 : area === 'garden' ? <SecretGarden state={state} plantSeed={update(service.plantSeed)}
-                  water={update(service.water)} reset={update(service.resetProgress)} />
+                  water={update(service.water)} reset={update(service.resetProgress)} exchangeGameSeed={update(service.exchangeGameSeed)} />
                   : area === 'progress' ? <ProgressPage state={state} claimDaily={update(service.claimDaily)}
                     claimBadge={update(service.claimBadge)} />
                     : area === 'journal' ? <MoodJournal key={journalPrefill.join(',')} prefill={journalPrefill} importedDrawing={journalDrawing} />
-                      : <HomePage progress={toGardenProgress(state)} openCheckIn={() => setShowCheckIn(true)} />}
+                      : area === 'play' ? game ? <GameDetail game={game} finish={update(service.completeGame)} /> : <Playground state={state} />
+                        : <HomePage progress={toGardenProgress(state)} gamesCompleted={games.filter(({ id }) => state.games[id]).length}
+                          openCheckIn={() => setShowCheckIn(true)} />}
       </div>
     </main>
     <footer className="site-footer">

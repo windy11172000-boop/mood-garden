@@ -8,9 +8,10 @@ import { nextStage, plotLayout, stageNames, type Planted } from '../features/gar
 import type { PlantId } from '../types/materials'
 import type { GardenProgressV3 } from '../types/progress'
 
-export function SecretGarden({ state, plantSeed, water, reset }: {
+export function SecretGarden({ state, plantSeed, water, reset, exchangeGameSeed }: {
   state: GardenProgressV3; plantSeed: (id: PlantId, plot: number) => boolean
   water: (id: PlantId, stage: Planted['stage']) => Planted['stage'] | null; reset: () => void
+  exchangeGameSeed: () => boolean
 }) {
   const [confirmReset, setConfirmReset] = useState(false)
   const [notice, setNotice] = useState('')
@@ -38,6 +39,9 @@ export function SecretGarden({ state, plantSeed, water, reset }: {
       <section className="seed-tray" aria-labelledby="seed-tray-title">
         <h2 id="seed-tray-title">種子袋</h2>
         <p>待種 {inventory.length} 顆 · 露水 {resources} 滴</p>
+        {state.gameSeedReserve ? <button onClick={() => {
+          if (exchangeGameSeed()) setNotice('已用一顆備用種子換取一滴成長露水。')
+        }}>備用種子 {state.gameSeedReserve} 顆 · 換一滴露水</button> : null}
         {inventory.length ? <ul className="seed-list">
           {inventory.map(({ id, name }) => <li key={id}><button aria-pressed={seed === id} aria-label={`選擇${name}種子`}
             onClick={() => { selectSeed(seed === id ? undefined : id); setNotice(seed === id ? '已取消選取種子。' : `已選擇${name}，請點一格空花圃。`) }}>
