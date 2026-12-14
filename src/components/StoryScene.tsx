@@ -16,14 +16,14 @@ const expression: Record<EmotionId, string> = {
   nervous: 'M-20-72l8 4m22 0 8-4m-24 17q3-5 7-1t8-1',
 }
 
-function Animal({ id, x, y, pose, worried, mood }: {
-  id: CastId; x: number; y: number; pose: 'sit' | 'talk' | 'stand'; worried: boolean; mood?: EmotionId
+function Animal({ id, x, y, pose, worried, mood, scale = 1 }: {
+  id: CastId; x: number; y: number; pose: 'sit' | 'talk' | 'stand'; worried: boolean; mood?: EmotionId; scale?: number
 }) {
   const [fur, shirt] = palette[id]
   const ears = id === 'rabbit' ? <><ellipse cx="-19" cy="-107" rx="12" ry="27" transform="rotate(-11 -19 -107)" /><ellipse cx="16" cy="-110" rx="12" ry="29" transform="rotate(13 16 -110)" /></>
     : id === 'bear' ? <><circle cx="-34" cy="-91" r="15" /><circle cx="32" cy="-91" r="15" /></>
       : <><path d="M-43-67-45-109-13-86M18-85 45-108 43-63Z" /><path d="M-38-84l-1-14 15 13M27-86l12-11-2 15" fill="#e9b0a1" /></>
-  return <g transform={`translate(${x} ${y})`} stroke="#654f43" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+  return <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="#654f43" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
     <ellipse cx="0" cy="9" rx="55" ry="9" fill="#776047" opacity=".16" stroke="none" />
     {id === 'fox' && <path d="M25-12q42-47 66-19Q89-3 34 4Z" fill={fur} />}
     {id === 'cat' && <path d="M29 0q48 6 37-24" stroke={fur} strokeWidth="12" fill="none" />}
@@ -74,17 +74,23 @@ const props: Record<string, ReactNode> = {
   '雨傘': <><path d="M-39 16Q-34-16 0-16q31 0 39 32-21-8-38 0-20-8-40 0Z" fill="#af9ac9" /><path d="M0 14v22q-2 9 8 5" fill="none" /><path d="M-35-12l-5 9m60-16-4 8m26-2-5 8" stroke="#81a5ba" /></>,
 }
 
-export function StoryScene({ art, step = 0, ending }: { art: PictureBook['art']; step?: number; ending?: 'support' | 'pause' | 'safety' }) {
+export function StoryScene({ art, step = 0, ending, book = false }: { art: PictureBook['art']; step?: number; ending?: 'support' | 'pause' | 'safety'; book?: boolean }) {
   const final = Boolean(ending)
   const worried = ending === 'safety' || (!final && step === 0)
+  const [first, second] = art.characterNames ?? art.cast.map((id) => castNames[id])
   return <svg className="book-illustration" viewBox="0 0 720 360" role="img"
-    aria-label={`故事插畫，${castNames[art.cast[0]]}、${castNames[art.cast[1]]}與${art.prop}${final ? '，故事結局' : ''}`}>
+    aria-label={`故事插畫，${first}、${second}與${art.prop}${final ? '，故事結局' : ''}`}>
     <rect width="720" height="360" rx="16" fill={final ? '#f7eacb' : '#f1e7ce'} />
     {settings[art.setting]}
     <path d="M166 302Q363 256 556 306Q431 342 256 330Z" fill={ending === 'safety' ? '#c6c8a0' : '#cbb798'} opacity=".63" />
-    <Animal id={art.cast[0]} x={ending === 'support' ? 278 : ending === 'pause' ? 223 : 247} y={309}
+    {art.setting === 'classroom' && <path d="M90 259h69v11H90zm7 11v43m53-43v43m412-62h71v11h-71zm9 11v45m53-45v45" fill="#cc9e75" stroke="#9c7557" strokeWidth="4" />}
+    {art.setting === 'playground' && <path d="M57 288v-24m0 13-10-7m10 3 12-7m545 30v-26m0 17-13-8m13 4 11-9" fill="none" stroke="#789769" strokeWidth="5" />}
+    {art.setting === 'hallway' && <path d="M576 280h74v23h-74zm13 23v17m49-17v17" fill="#c69d73" stroke="#94745b" strokeWidth="4" />}
+    {art.setting === 'library' && <path d="M51 260h87v13H51zm10 13v39m67-39v39m448-49h65v16h-65z" fill="#b88966" stroke="#886547" strokeWidth="4" />}
+    {art.setting === 'studio' && <path d="M543 270h88v13h-88zm12 13v35m64-35v35m-64-52 42-16m-35 19 43-12" fill="#cfa179" stroke="#987854" strokeWidth="4" />}
+    <Animal id={art.cast[0]} x={ending === 'support' ? 255 : ending === 'pause' ? 211 : 230} y={314} scale={book ? 1.3 : 1}
       worried={worried} pose={step > 1 || final ? 'talk' : 'stand'} />
-    <Animal id={art.cast[1]} x={ending === 'support' ? 427 : 465} y={301}
+    <Animal id={art.cast[1]} x={ending === 'support' ? 445 : 480} y={308} scale={book ? 1.3 : 1}
       worried={ending === 'safety'} pose={ending === 'pause' ? 'sit' : step === 1 ? 'talk' : 'stand'} />
     <g transform={`translate(${ending === 'pause' ? 419 : 360} ${art.prop === '海報' ? 235 : 280})`}
       stroke="#765c48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{props[art.prop]}</g>

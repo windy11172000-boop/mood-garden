@@ -68,10 +68,13 @@ export function ProgressPage({ state, claimDaily, claimBadge }: {
         <ul className="exploration-list badges">
           {badges.map((badge) => {
             const claimed = state.achievementIds.includes(badge.id)
-            return <li key={badge.id}>
-              <ExplorationBadge id={badge.id} earned={claimed} />
-              <div><strong>{badge.name}</strong><small>{badge.hint} · {claimed ? '已領取' : `${Math.min(activityCount(state, badge.kind), badge.count)}／${badge.count}`}</small></div>
-              {!claimed && activityCount(state, badge.kind) >= badge.count && <button onClick={() => {
+            const count = activityCount(state, badge.kind)
+            const ready = !claimed && count >= badge.count
+            return <li key={badge.id} className={claimed ? 'badge-earned' : ready ? 'badge-ready' : 'badge-locked'}>
+              <ExplorationBadge id={badge.id} earned={claimed || ready} />
+              <div><strong>{badge.name}</strong><small>{badge.hint}</small>
+                <small className="badge-state">{claimed ? '已取得' : ready ? '可領取' : `尚未取得 ${count}／${badge.count}`}</small></div>
+              {ready && <button onClick={() => {
                 if (claimBadge(badge.id)) {
                   setReward(badge.seed)
                   setNotice(`已領取「${badge.name}」徽章。`)

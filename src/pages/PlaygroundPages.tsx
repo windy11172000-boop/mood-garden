@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { GardenIcon, PageTitle } from '../components/GardenUi'
+import { PageTitle } from '../components/GardenUi'
 import { MoodStickers } from '../components/MoodStickers'
 import { GameAnimal, StoryScene } from '../components/StoryScene'
 import { GameBadge, ToolIllustration } from '../components/PlaygroundIllustrations'
@@ -118,7 +118,13 @@ function MemoryGame({ game, finish }: { game: Game; finish: FinishGame }) {
             key={card.id} data-card-position={index} aria-disabled={matched || round.open.length === 2 || round.open.includes(card.id)}
             aria-label={visible ? `第 ${index + 1} 張，${label}${card.face ? '表情' : '字卡'}${matched ? '，已配對' : ''}` : `翻開第 ${index + 1} 張`}
             onClick={() => flip(card.id)}>
-            <span className="memory-back" aria-hidden="true"><GardenIcon name="sprout" /></span>
+            <span className="memory-back" aria-hidden="true">
+              <svg viewBox="0 0 72 92">
+                <path d="M36 75q-7-27 3-55m-4 40Q15 56 16 42q14 1 19 18Zm1-10q18-5 22-21-17 3-22 21Zm1-11Q20 34 23 22q12 4 14 17Z" fill="#c3d6ac" stroke="#eef0cb" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="M39 23q-15-3-8-11l7 3q6-11 12-4 3 6-11 12Z" fill="#f0cf91" />
+                <path d="M16 68h6m-3-3v6m32-13h6m-3-3v6" stroke="#f0cf91" strokeLinecap="round" />
+              </svg>
+            </span>
             {visible && <span className="memory-front" aria-hidden="true">{card.face
               ? <GameAnimal id={roles[(index + roundNumber) % roles.length]} mood={card.mood} />
               : <strong>{label}</strong>}</span>}
@@ -258,7 +264,16 @@ function ToolboxGame({ game, finish }: { game: Game; finish: FinishGame }) {
         const tool = tools.find(({ id }) => id === event.dataTransfer.getData('text/plain'))
         if (tool) place(tool.id)
       }}>
-        <GameBadge id="mood-toolbox" /><h3>把工具放進工具箱</h3>
+        <svg className="toolbox-chest" viewBox="0 0 240 112" aria-hidden="true" stroke="#614b34" strokeWidth="2.5" strokeLinejoin="round">
+          <path d="M97 24v-9q0-10 10-10h26q10 0 10 10v9h-9v-9h-28v9z" fill="#80986e" />
+          <path d="M32 25q87-16 176 0l13 34H19z" fill="#afbf90" />
+          <path d="M42 32q76-11 155 0l5 14H36z" fill="#dae2ae" />
+          <path d="M17 60l17-10h174l15 10-19 27H37z" fill="#794f39" />
+          <path d="M27 64h187l-8 37q-1 6-8 6H43q-7 0-8-6z" fill="#c69362" />
+          <path d="M41 74h160m-157 18h150m-147 9h143" fill="none" stroke="#a47651" opacity=".7" />
+          <path d="M109 64h22v19h-22z" fill="#f0c57d" /><circle cx="120" cy="74" r="2" fill="#614b34" />
+        </svg>
+        <h3>把工具放進工具箱</h3>
         <p>{chosen ? tools.find(({ id }) => id === chosen)?.hint : '可拖到這裡，或用下方按鈕放入。'}</p>
         {!result && <button className="primary" disabled={!chosen} onClick={() => { if (chosen) place(chosen) }}>把選好的工具放進去</button>}
         {message && <p className="feedback" role="status">{message}</p>}

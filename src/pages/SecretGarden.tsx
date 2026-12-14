@@ -112,7 +112,7 @@ export function SecretGarden({ state, plantSeed, water, reset, exchangeGameSeed 
       <button onClick={() => setConfirmReset(true)}>重置學習進度</button>
     </section>
     {confirmReset && <GardenDialog title="確定要重置學習進度嗎？" close={() => setConfirmReset(false)}>
-      <p>這會清除已完成的任務、種子、植物及今天的心情簽到標記。</p>
+      <p>這會清除這個瀏覽器的學習任務、遊戲、徽章、每日探索、種子、植物、露水和心情簽到標記。重置後無法復原。心情手帳的日記與塗鴉會保留。</p>
       <div className="actions">
         <button onClick={() => setConfirmReset(false)}>保留進度</button>
         <button className="primary" onClick={() => {

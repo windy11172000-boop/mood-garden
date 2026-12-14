@@ -22,6 +22,8 @@ export function TownLandscape() {
     </g>
     <g><use href="#town-tree" x="45" y="182" /><use href="#town-tree" x="278" y="116" /><use href="#town-tree" x="316" y="130" /><use href="#town-tree" x="586" y="109" /><use href="#town-tree" x="837" y="135" /><use href="#town-tree" x="1041" y="231" /><use href="#town-tree" x="71" y="406" /><use href="#town-tree" x="687" y="424" /><use href="#town-tree" x="993" y="418" /></g>
     <g fill="#fff0c9" stroke="#b68166"><circle cx="338" cy="358" r="5" /><circle cx="355" cy="368" r="4" /><circle cx="649" cy="305" r="5" /><circle cx="1032" cy="341" r="5" /></g>
+    <g fill="#a4ae87" stroke="#879473"><path d="M307 307q6-12 15-3l3 5h-20Zm362-99q7-13 17-4l3 6h-23Zm275 151q5-9 12-3l4 5h-18Z" /></g>
+    <path d="M65 239q8-18 7 0 11-15 8 0m307 142q8-18 7 0 11-15 8 0m588-228q8-16 8 0 9-10 8 0" fill="none" stroke="#788f64" strokeWidth="2" strokeLinecap="round" />
   </svg>
 }
 
@@ -62,5 +64,17 @@ export function TownLandmark({ id }: { id: Landmark }) {
       <path d="M22 35q25-11 51 13 25-23 53-13l-5 44q-26-6-48 8-22-14-47-7z" fill="#fbefce" /><path d="M74 51v34M35 48q15 0 29 11m-28 1q12 0 24 8m19 7q15-8 30-7" fill="none" stroke="#aa8d65" />
       {id === 'journal' ? <path d="M96 64q-20-11-12-19 5-5 12 4 8-9 13-3 6 8-13 18z" fill="#dba49f" /> : <path d="m96 43 3 6 7 1-5 5 1 7-6-3-7 3 1-7-5-5 7-1z" fill="#edce82" />}
     </>}
+    {(id === 'library' || id === 'bookshop') && <>
+      <path d="M30 64h10m74-7v13m-19-8h10M19 75h15m79 2h14" fill="none" opacity=".65" />
+      <path d="m15 77 3 10h12l3-10Zm104 1 3 9h11l3-9z" fill="#c7896b" />
+      <path d="M23 77v-9m0 5-6-4m6 3 6-5m98 11v-9m0 6 7-5" fill="none" stroke="#688856" />
+      <path d="M65 57h18v7H65z" fill={id === 'library' ? '#805e4b' : '#66815e'} />
+      <path d={id === 'library' ? 'M69 60h10' : 'm70 61 3-2 3 2 3-2'} stroke="#f9ebc3" strokeWidth="1.25" fill="none" />
+    </>}
+    {id === 'pond' && <path d="M19 55q6-7 14-2l2 5H18Zm88 22q7-8 14-1l2 4h-17Z" fill="#d4c8a6" />}
+    {id === 'play' && <path d="M14 84v-8m0 3-5-4m123 10v-9m0 5 6-5" fill="none" stroke="#778e60" />}
+    {id === 'garden' && <path d="M126 60V41m-7 0h15v10h-15zm3 5h8" fill="#eed1a2" />}
+    {id === 'journal' && <path d="m43 30-11-16 4-3 13 16m63 46 4 12 4-4 5 1-4-11" fill="#ddaa86" />}
+    {id === 'progress' && <path d="m39 32-4-13 7-2 4 13m69 50 9 6 8-7-9-5z" fill="#a4b481" />}
   </svg>
 }

@@ -13,7 +13,7 @@ export function EmotionLibrary() {
     <PageTitle title="情緒圖書館" description="選一位精靈，認識一種心情。" />
     <div className="card-grid emotion-album">
       {emotions.map((emotion, index) => <a className="tile" key={emotion.id} href={`#/emotions/${emotion.id}`}>
-        <span className={`emotion-album-art tone-${emotionTones[index]}`}><MoodFace id={emotion.id} /></span>
+        <span className={`emotion-album-art tone-${emotionTones[index]}`}><MoodFace id={emotion.id} spirit /></span>
         <h2>{emotion.name}</h2>
         <p>{emotion.character.name} {emotion.character.englishName}</p>
       </a>)}

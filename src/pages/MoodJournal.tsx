@@ -205,7 +205,7 @@ export function MoodJournal({ prefill = [], importedDrawing }: {
     </GardenDialog>}
     {confirmation && <GardenDialog title={confirmation === 'all' ? '確定要清除全部日記嗎？' : '確定要刪除這筆日記嗎？'}
       close={() => setConfirmation(undefined)}>
-      <p>刪除後無法復原。植物和學習進度會保留。</p>
+      <p>{confirmation === 'all' ? '這會清除這個瀏覽器的所有心情日記及附在日記裡的塗鴉。' : '這會刪除這筆日記及附在裡面的塗鴉。'}刪除後無法復原。植物、種子、徽章和學習進度會保留。</p>
       <div className="actions"><button onClick={() => setConfirmation(undefined)}>取消</button>
         <button className="primary" onClick={() => {
           const result = confirmation === 'all' ? storage.clear() : storage.remove(confirmation)

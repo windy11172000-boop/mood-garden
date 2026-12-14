@@ -9,6 +9,7 @@ export interface BookEnding { readonly title: string; readonly scene: string; re
 interface BookArt {
   readonly setting: Setting
   readonly cast: readonly [CastId, CastId]
+  readonly characterNames?: readonly [string, string]
   readonly prop: string
   readonly dialogue: readonly [string, string, string]
 }
@@ -24,12 +25,12 @@ export interface PictureBook {
 
 const e = (title: string, scene: string, reflection: string): BookEnding => ({ title, scene, reflection })
 const originalArt: readonly BookArt[] = [
-  { setting: 'classroom', cast: ['bear', 'rabbit'], prop: '積木', dialogue: ['我的塔倒了……', '我轉身時碰到了桌子。', '我想先想一想。'] },
-  { setting: 'hallway', cast: ['rabbit', 'cat'], prop: '畫本', dialogue: ['她在畫樹葉嗎？', '有時候我也喜歡自己待一下。', '我想先畫完這片葉子。'] },
-  { setting: 'classroom', cast: ['cat', 'fox'], prop: '考卷', dialogue: ['我以為我已經練會了。', '需要一起看看嗎？', '我想弄懂這道題。'] },
-  { setting: 'classroom', cast: ['rabbit', 'bear'], prop: '海報', dialogue: ['開頭那句突然忘了。', '我正在排圖片。', '快輪到我們了。'] },
-  { setting: 'hallway', cast: ['fox', 'bear'], prop: '漫畫', dialogue: ['我不喜歡書被抽走。', '我想看最後一頁。', '請把書還給我。'] },
-  { setting: 'studio', cast: ['cat', 'fox'], prop: '公園草圖', dialogue: ['我想畫一條有樹的路。', '我想留個地方放溜滑梯。', '我們的點子都在同一張紙上。'] },
+  { setting: 'classroom', cast: ['bear', 'rabbit'], characterNames: ['小宇', '小樂'], prop: '積木', dialogue: ['我的城堡倒了……', '我轉身時碰到了桌子。', '我想先想一想。'] },
+  { setting: 'hallway', cast: ['rabbit', 'cat'], characterNames: ['小晴', '小禾'], prop: '畫本', dialogue: ['小禾在畫樹葉嗎？', '我想先畫完這片葉子。', '我可以先問問你想自己坐，還是想有人陪。'] },
+  { setting: 'classroom', cast: ['cat', 'fox'], characterNames: ['小恩', '小佳'], prop: '考卷', dialogue: ['我以為我已經練會了。', '需要一起看看嗎？', '我想弄懂這道題。'] },
+  { setting: 'classroom', cast: ['rabbit', 'bear'], characterNames: ['小米', '小真'], prop: '海報', dialogue: ['開頭那句突然忘了。', '我正在整理圖片。', '快輪到我們了。'] },
+  { setting: 'hallway', cast: ['fox', 'bear'], characterNames: ['小安', '小樂'], prop: '漫畫', dialogue: ['我不喜歡書被抽走。', '我想看最後一頁。', '請把書還給我。'] },
+  { setting: 'studio', cast: ['cat', 'fox'], characterNames: ['小芸', '阿哲'], prop: '公園草圖', dialogue: ['我想畫一條有樹的路。', '我想留個地方放溜滑梯。', '我們的點子都在同一張紙上。'] },
 ]
 const originalEndings: readonly (readonly [BookEnding, BookEnding, BookEnding])[] = [
   [e('一起收起積木', '小宇說他很失落。小樂也蹲下來，和他把散在地上的積木一塊塊撿回盒子。兩人先把桌面整理好，再決定要不要重蓋。', '說出感受與需要，可以讓別人知道怎麼幫忙。'),

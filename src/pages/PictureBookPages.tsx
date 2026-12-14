@@ -3,7 +3,7 @@ import { PageTitle } from '../components/GardenUi'
 import { StoryScene } from '../components/StoryScene'
 import { StorySpeech } from '../components/StorySpeech'
 import { TaskReward } from '../components/TaskReward'
-import { pictureBooks, type PictureBook } from '../data/pictureBooks'
+import { castNames, pictureBooks, type PictureBook } from '../data/pictureBooks'
 import { getCompletedStoryTask, type StoryResponses } from '../features/storyCompletion'
 import type { CompleteTask } from '../types/gardenUi'
 import type { PlantId } from '../types/materials'
@@ -13,7 +13,7 @@ export function StoryLibrary() {
     <PageTitle title="故事探索屋" description="翻開一本校園故事，看看同一件事可以怎麼走下去。" />
     <ol className="book-library">
       {pictureBooks.map((book) => <li key={book.id}><a href={`#/stories/${book.id}`}>
-        <StoryScene art={book.art} /><h2>{book.title}</h2>
+        <StoryScene art={book.art} book /><h2>{book.title}</h2>
       </a></li>)}
     </ol>
   </>
@@ -58,8 +58,11 @@ export function StoryDetail({ story, completeTask }: { story: PictureBook; compl
       <h2 tabIndex={-1} ref={heading}>{ending ? ending.title : `${step + 1}／3 · ${stage.title}`}</h2>
       <div className="book-spread" key={step}>
         <figure className="book-scene">
-          <StoryScene art={story.art} step={step} ending={endingArt} />
-          {!ending && <figcaption className="book-quote">{`「${story.art.dialogue[step]}」`}</figcaption>}
+          <StoryScene art={story.art} step={step} ending={endingArt} book />
+          {!ending && <figcaption className="book-quote">
+            <strong>{story.art.characterNames?.[step === 1 ? 1 : 0] ?? castNames[story.art.cast[step === 1 ? 1 : 0]]}</strong>
+            {`：「${story.art.dialogue[step]}」`}
+          </figcaption>}
         </figure>
         <section className="book-page">
           <p className="story-reading">{reading}</p>
